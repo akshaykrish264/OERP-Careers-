@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_type",
+  "file",
+  "job_offer",
+  "status",
+  "uploaded_on",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "document_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Document",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "File",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "job_offer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Job Offer",
+   "options": "Job Offer"
+  },
+  {
+   "columns": 2,
+   "default": "Pending Review",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending Review\nVerified\nRejected"
+  },
+  {
+   "fieldname": "uploaded_on",
+   "fieldtype": "Datetime",
+   "label": "Uploaded On",
+   "read_only": 1
+  },
+  {
+   "description": "Shown to the candidate.",
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "HR Remarks"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-10 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OERP Careers",
+ "name": "Candidate Document",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

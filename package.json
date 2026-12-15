@@ -1,0 +1,11 @@
+{
+  "name": "oerp_careers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Candidate job portal for ERPNext / HRMS (React app in ./careers, served at /careers)",
+  "scripts": {
+    "postinstall": "(cd careers && yarn install)",
+    "build": "(cd careers && yarn build)",
+    "dev": "(cd careers && yarn dev)"
+  }
+}

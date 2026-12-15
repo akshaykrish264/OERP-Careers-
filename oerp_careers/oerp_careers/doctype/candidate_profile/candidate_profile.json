@@ -1,0 +1,500 @@
+{
+ "actions": [],
+ "autoname": "field:user",
+ "creation": "2026-12-10 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "personal_tab",
+  "user",
+  "full_name",
+  "first_name",
+  "last_name",
+  "email",
+  "phone",
+  "column_break_personal",
+  "photo",
+  "gender",
+  "date_of_birth",
+  "nationality",
+  "profile_completion",
+  "location_section",
+  "current_city",
+  "current_country",
+  "column_break_location",
+  "address",
+  "links_section",
+  "linkedin",
+  "column_break_links",
+  "portfolio",
+  "professional_tab",
+  "headline",
+  "current_employer",
+  "is_fresher",
+  "total_experience",
+  "notice_period_days",
+  "column_break_prof",
+  "salary_currency",
+  "current_salary",
+  "expected_salary",
+  "summary_section",
+  "summary",
+  "skills_section",
+  "skills",
+  "experience_section",
+  "experience",
+  "education_section",
+  "education",
+  "documents_tab",
+  "resume",
+  "resume_updated_on",
+  "column_break_cv",
+  "id_type",
+  "id_number",
+  "id_expiry",
+  "id_proof",
+  "resume_text_section",
+  "resume_text",
+  "joining_tab",
+  "joining_section",
+  "marital_status",
+  "blood_group",
+  "permanent_address",
+  "pan_number",
+  "column_break_join",
+  "emergency_contact_name",
+  "emergency_contact_phone",
+  "emergency_contact_relation",
+  "column_break_bank",
+  "bank_name",
+  "bank_account_no",
+  "ifsc_code",
+  "iban",
+  "onboarding_section",
+  "documents"
+ ],
+ "fields": [
+  {
+   "fieldname": "personal_tab",
+   "fieldtype": "Tab Break",
+   "label": "Personal"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "search_index": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Full Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Email",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_personal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Photo"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Link",
+   "label": "Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "nationality",
+   "fieldtype": "Link",
+   "label": "Nationality",
+   "options": "Country"
+  },
+  {
+   "fieldname": "profile_completion",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Profile Completion",
+   "read_only": 1
+  },
+  {
+   "fieldname": "location_section",
+   "fieldtype": "Section Break",
+   "label": "Location"
+  },
+  {
+   "fieldname": "current_city",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Current City"
+  },
+  {
+   "fieldname": "current_country",
+   "fieldtype": "Link",
+   "label": "Current Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "column_break_location",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Current Address"
+  },
+  {
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Online Profiles"
+  },
+  {
+   "fieldname": "linkedin",
+   "fieldtype": "Data",
+   "label": "LinkedIn URL"
+  },
+  {
+   "fieldname": "column_break_links",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "portfolio",
+   "fieldtype": "Data",
+   "label": "Portfolio / Website"
+  },
+  {
+   "fieldname": "professional_tab",
+   "fieldtype": "Tab Break",
+   "label": "Professional"
+  },
+  {
+   "fieldname": "headline",
+   "fieldtype": "Data",
+   "label": "Headline / Current Role"
+  },
+  {
+   "fieldname": "current_employer",
+   "fieldtype": "Data",
+   "label": "Current Employer"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_fresher",
+   "fieldtype": "Check",
+   "label": "Fresher (No Work Experience)"
+  },
+  {
+   "fieldname": "total_experience",
+   "fieldtype": "Float",
+   "label": "Total Experience (Years)",
+   "non_negative": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "notice_period_days",
+   "fieldtype": "Int",
+   "label": "Notice Period (Days)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_prof",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "salary_currency",
+   "fieldtype": "Link",
+   "label": "Salary Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "current_salary",
+   "fieldtype": "Currency",
+   "label": "Current Annual Salary",
+   "non_negative": 1,
+   "options": "salary_currency"
+  },
+  {
+   "fieldname": "expected_salary",
+   "fieldtype": "Currency",
+   "label": "Expected Annual Salary",
+   "non_negative": 1,
+   "options": "salary_currency"
+  },
+  {
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break",
+   "label": "Profile Summary"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "skills_section",
+   "fieldtype": "Section Break",
+   "label": "Skills"
+  },
+  {
+   "fieldname": "skills",
+   "fieldtype": "Table",
+   "label": "Skills",
+   "options": "Candidate Skill"
+  },
+  {
+   "fieldname": "experience_section",
+   "fieldtype": "Section Break",
+   "label": "Work Experience"
+  },
+  {
+   "fieldname": "experience",
+   "fieldtype": "Table",
+   "label": "Work Experience",
+   "options": "Candidate Experience"
+  },
+  {
+   "fieldname": "education_section",
+   "fieldtype": "Section Break",
+   "label": "Education"
+  },
+  {
+   "fieldname": "education",
+   "fieldtype": "Table",
+   "label": "Education",
+   "options": "Candidate Education"
+  },
+  {
+   "fieldname": "documents_tab",
+   "fieldtype": "Tab Break",
+   "label": "CV & ID"
+  },
+  {
+   "fieldname": "resume",
+   "fieldtype": "Attach",
+   "label": "CV / Resume"
+  },
+  {
+   "fieldname": "resume_updated_on",
+   "fieldtype": "Datetime",
+   "label": "CV Updated On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "id_type",
+   "fieldtype": "Select",
+   "label": "ID Type",
+   "options": "\nPassport\nNational ID\nAadhaar\nPAN Card\nDriving Licence\nVoter ID\nOther"
+  },
+  {
+   "fieldname": "id_number",
+   "fieldtype": "Data",
+   "label": "ID Number"
+  },
+  {
+   "fieldname": "id_expiry",
+   "fieldtype": "Date",
+   "label": "ID Valid Till"
+  },
+  {
+   "fieldname": "id_proof",
+   "fieldtype": "Attach",
+   "label": "ID Proof"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "resume_text_section",
+   "fieldtype": "Section Break",
+   "label": "CV Text (for ATS)"
+  },
+  {
+   "description": "Read from the CV when it is uploaded; used for ATS scoring.",
+   "fieldname": "resume_text",
+   "fieldtype": "Long Text",
+   "label": "CV Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "joining_tab",
+   "fieldtype": "Tab Break",
+   "label": "Joining"
+  },
+  {
+   "description": "Filled in by the candidate after accepting an offer; copied to the Employee.",
+   "fieldname": "joining_section",
+   "fieldtype": "Section Break",
+   "label": "Joining Details"
+  },
+  {
+   "fieldname": "marital_status",
+   "fieldtype": "Select",
+   "label": "Marital Status",
+   "options": "\nSingle\nMarried\nDivorced\nWidowed"
+  },
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Select",
+   "label": "Blood Group",
+   "options": "\nA+\nA-\nB+\nB-\nAB+\nAB-\nO+\nO-"
+  },
+  {
+   "fieldname": "permanent_address",
+   "fieldtype": "Small Text",
+   "label": "Permanent Address"
+  },
+  {
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "label": "PAN Number"
+  },
+  {
+   "fieldname": "column_break_join",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "emergency_contact_name",
+   "fieldtype": "Data",
+   "label": "Emergency Contact Name"
+  },
+  {
+   "fieldname": "emergency_contact_phone",
+   "fieldtype": "Data",
+   "label": "Emergency Contact Phone"
+  },
+  {
+   "fieldname": "emergency_contact_relation",
+   "fieldtype": "Data",
+   "label": "Relation"
+  },
+  {
+   "fieldname": "column_break_bank",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name"
+  },
+  {
+   "fieldname": "bank_account_no",
+   "fieldtype": "Data",
+   "label": "Bank Account No"
+  },
+  {
+   "fieldname": "ifsc_code",
+   "fieldtype": "Data",
+   "label": "IFSC / Branch Code"
+  },
+  {
+   "fieldname": "iban",
+   "fieldtype": "Data",
+   "label": "IBAN"
+  },
+  {
+   "fieldname": "onboarding_section",
+   "fieldtype": "Section Break",
+   "label": "Onboarding Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Candidate Document"
+  }
+ ],
+ "image_field": "photo",
+ "links": [],
+ "modified": "2026-12-10 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OERP Careers",
+ "name": "Candidate Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "full_name,email,phone",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
+}

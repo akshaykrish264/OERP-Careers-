@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "portal_section",
+  "portal_title",
+  "tagline",
+  "portal_logo",
+  "column_break_portal",
+  "allow_registration",
+  "max_file_size_mb",
+  "registration_note",
+  "ats_section",
+  "default_shortlist_limit",
+  "default_min_ats_score",
+  "column_break_ats",
+  "skills_weight",
+  "experience_weight",
+  "profile_weight",
+  "offer_section",
+  "offer_print_format",
+  "offer_validity_days",
+  "offer_signatory_name",
+  "offer_signatory_designation",
+  "column_break_offer",
+  "auto_create_employee",
+  "onboarding_documents",
+  "defaults_applied"
+ ],
+ "fields": [
+  {
+   "fieldname": "portal_section",
+   "fieldtype": "Section Break",
+   "label": "Portal"
+  },
+  {
+   "default": "Careers",
+   "fieldname": "portal_title",
+   "fieldtype": "Data",
+   "label": "Portal Title"
+  },
+  {
+   "default": "Find your next role with us",
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "description": "Optional. Default: the site theme's logo.",
+   "fieldname": "portal_logo",
+   "fieldtype": "Attach Image",
+   "label": "Portal Logo"
+  },
+  {
+   "fieldname": "column_break_portal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_registration",
+   "fieldtype": "Check",
+   "label": "Allow Candidates to Register"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_file_size_mb",
+   "fieldtype": "Int",
+   "label": "Maximum Upload Size (MB)"
+  },
+  {
+   "fieldname": "registration_note",
+   "fieldtype": "Small Text",
+   "label": "Note on the Register Page"
+  },
+  {
+   "description": "Score = skills found in the CV / profile + experience against the opening's minimum + profile quality, weighted below. Rule-based keyword matching (no AI).",
+   "fieldname": "ats_section",
+   "fieldtype": "Section Break",
+   "label": "ATS Shortlisting"
+  },
+  {
+   "default": "5",
+   "fieldname": "default_shortlist_limit",
+   "fieldtype": "Int",
+   "label": "Default Shortlist Limit (Top N CVs)"
+  },
+  {
+   "default": "40",
+   "fieldname": "default_min_ats_score",
+   "fieldtype": "Percent",
+   "label": "Default Minimum ATS Score"
+  },
+  {
+   "fieldname": "column_break_ats",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "fieldname": "skills_weight",
+   "fieldtype": "Int",
+   "label": "Weight: Skills"
+  },
+  {
+   "default": "25",
+   "fieldname": "experience_weight",
+   "fieldtype": "Int",
+   "label": "Weight: Experience"
+  },
+  {
+   "default": "15",
+   "fieldname": "profile_weight",
+   "fieldtype": "Int",
+   "label": "Weight: Profile Quality"
+  },
+  {
+   "fieldname": "offer_section",
+   "fieldtype": "Section Break",
+   "label": "Job Offer & Joining"
+  },
+  {
+   "default": "Candidate Offer Letter",
+   "fieldname": "offer_print_format",
+   "fieldtype": "Link",
+   "label": "Offer Letter Print Format",
+   "options": "Print Format"
+  },
+  {
+   "default": "7",
+   "description": "Default reply-by date on a new Job Offer.",
+   "fieldname": "offer_validity_days",
+   "fieldtype": "Int",
+   "label": "Offer Valid For (Days)"
+  },
+  {
+   "fieldname": "offer_signatory_name",
+   "fieldtype": "Data",
+   "label": "Offer Letter Signatory"
+  },
+  {
+   "fieldname": "offer_signatory_designation",
+   "fieldtype": "Data",
+   "label": "Signatory Designation"
+  },
+  {
+   "fieldname": "column_break_offer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_create_employee",
+   "fieldtype": "Check",
+   "label": "Create Employee When the Candidate Submits Joining Details"
+  },
+  {
+   "fieldname": "onboarding_documents",
+   "fieldtype": "Table",
+   "label": "Onboarding Documents",
+   "options": "Candidate Onboarding Document"
+  },
+  {
+   "default": "0",
+   "fieldname": "defaults_applied",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Defaults Applied",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-10 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "OERP Careers",
+ "name": "Candidate Portal Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "HR User",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

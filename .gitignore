@@ -1,0 +1,10 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+__pycache__
+node_modules
+
+# React careers portal build output (bench build regenerates it)
+oerp_careers/public/careers
+oerp_careers/www/careers.html
