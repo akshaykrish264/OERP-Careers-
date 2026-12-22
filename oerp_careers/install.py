@@ -1,6 +1,9 @@
 """Install / migrate: Candidate role, portal settings defaults and e-mail
 notifications. Each is created only when missing, so HR's later edits to
-the settings or the notification texts are kept."""
+the settings or the notification texts are kept.
+
+Runs as after_sync (on install, after Frappe has imported the custom field
+fixtures) and after_migrate."""
 
 import frappe
 from frappe.utils import cint
@@ -11,6 +14,9 @@ PORTAL = '{{ frappe.utils.get_url("/careers") }}'
 # a Job Offer only has the designation ("Engineer"); the candidate knows the job by
 # its opening title ("Senior Process Engineer")
 OFFER_TITLE = '(frappe.db.get_value("Job Applicant", doc.job_applicant, "custom_opening_title") or doc.designation)'
+# candidate emails only for applicants who applied on the portal: HR's own
+# applicants have no portal account to open the link with
+PORTAL_APPLICANT = 'frappe.db.get_value("Job Applicant", doc.job_applicant, "custom_candidate_profile")'
 
 NOTIFICATIONS = [
 	{
@@ -43,7 +49,7 @@ HR will schedule your interview and you will see the details on the careers port
 		"name": "Careers: Interview Scheduled",
 		"document_type": "Interview",
 		"event": "New",
-		"condition": "doc.custom_candidate_email",
+		"condition": "doc.custom_candidate_email and %(portal_applicant)s",
 		"recipients": [{"receiver_by_document_field": "custom_candidate_email"}],
 		"subject": "Interview scheduled: {{ doc.interview_round }} on {{ frappe.utils.formatdate(doc.scheduled_on) }}",
 		"message": """<p>Dear {{ doc.custom_candidate_name }},</p>
@@ -71,7 +77,7 @@ Preferred: {{ frappe.utils.formatdate(doc.custom_preferred_date) if doc.custom_p
 		"name": "Careers: Job Offer Issued",
 		"document_type": "Job Offer",
 		"event": "Submit",
-		"condition": "doc.applicant_email",
+		"condition": "doc.applicant_email and %(portal_applicant)s",
 		"recipients": [{"receiver_by_document_field": "applicant_email"}],
 		"subject": "Your offer letter for {{ %(title)s }}",
 		"message": """<p>Dear {{ doc.applicant_name }},</p>
@@ -118,7 +124,7 @@ ONBOARDING_DOCUMENTS = [
 ]
 
 
-def after_install():
+def after_sync():
 	setup()
 
 
@@ -150,6 +156,7 @@ SETTINGS_DEFAULTS = {
 	"experience_weight": 25,
 	"profile_weight": 15,
 	"auto_create_employee": 1,
+	"cv_autofill_enabled": 1,
 	"offer_validity_days": 7,
 	"offer_print_format": "Candidate Offer Letter",
 	"offer_signatory_designation": "Head - Human Resources",
@@ -180,8 +187,7 @@ def ensure_notifications():
 	for spec in NOTIFICATIONS:
 		if frappe.db.exists("Notification", spec["name"]):
 			continue
-		# on a fresh install the custom fields (fixtures) arrive after this hook;
-		# after_migrate creates the rest
+		# only when the fields it uses exist (a fixture that failed to import)
 		meta = frappe.get_meta(spec["document_type"])
 		fields = [spec.get("value_changed")] + [r.get("receiver_by_document_field") for r in spec["recipients"]]
 		if any(field and not meta.has_field(field) for field in fields):
@@ -196,7 +202,7 @@ def ensure_notifications():
 				"document_type": spec["document_type"],
 				"event": spec["event"],
 				"value_changed": spec.get("value_changed"),
-				"condition": spec.get("condition"),
+				"condition": spec["condition"].replace("%(portal_applicant)s", PORTAL_APPLICANT),
 				"subject": spec["subject"].replace("%(title)s", OFFER_TITLE),
 				"message": spec["message"].replace("%(portal)s", PORTAL).replace("%(title)s", OFFER_TITLE),
 				"recipients": spec["recipients"],

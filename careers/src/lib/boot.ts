@@ -14,6 +14,10 @@ export interface Boot {
 	allow_registration?: number
 	registration_note?: string | null
 	max_file_size_mb: number
+	/** 1: after a CV upload, show the details read from it (Candidate Portal Settings, CV Autofill) */
+	cv_autofill?: number
+	/** 1: the server has OCR (Tesseract), so a printed CV can be scanned with the camera */
+	cv_scan?: number
 	company?: string | null
 	company_name?: string | null
 	currency: string | null

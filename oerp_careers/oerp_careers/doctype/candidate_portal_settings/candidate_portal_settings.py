@@ -19,6 +19,18 @@ class CandidatePortalSettings(Document):
 		names = [row.document_type.strip() for row in self.onboarding_documents if row.document_type]
 		if len(names) != len({n.lower() for n in names}):
 			frappe.throw(_("Each onboarding document type can be listed only once."))
+		self.validate_assistant()
+
+	def validate_assistant(self):
+		if not cint(self.jd_assist_enabled):
+			return
+		url = (self.jd_ai_url or "").strip()
+		if not url.startswith(("http://", "https://")):
+			frappe.throw(_("The AI server URL must start with http:// or https://"))
+		if not (self.jd_ai_model or "").strip():
+			frappe.throw(_("Enter the AI model name, for example qwen3:4b"))
+		if self.jd_ai_timeout and not 30 <= cint(self.jd_ai_timeout) <= 1800:
+			frappe.throw(_("The time limit must be between 30 and 1800 seconds."))
 
 	def on_update(self):
 		frappe.clear_document_cache(self.doctype, self.name)

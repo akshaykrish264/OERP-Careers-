@@ -5,7 +5,13 @@ description = "Candidate job portal (React) on HRMS recruitment: openings, appli
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
-dependencies = []
+dependencies = [
+	# reads PDF CVs for the ATS score (ats.py)
+	"pdfminer.six>=20221105",
+	# draws scanned PDF pages as images for OCR (ats.ocr_pdf); OCR itself is the
+	# tesseract program: apt install tesseract-ocr
+	"pypdfium2>=4",
+]
 
 [build-system]
 requires = ["flit_core >=3.4,<4"]

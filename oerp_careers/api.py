@@ -36,7 +36,7 @@ from frappe.utils import (
 )
 from frappe.utils.html_utils import sanitize_html
 
-from oerp_careers import ats
+from oerp_careers import ats, cv_parse
 from oerp_careers import offer as offers
 from oerp_careers.pipeline import ACCEPTED, AWAITING, RESCHEDULE
 from oerp_careers.utils import (
@@ -100,6 +100,11 @@ REQUIRED_JOINING = (
 	"bank_account_no",
 )
 SECTIONS = {"personal": PERSONAL_FIELDS, "professional": PROFESSIONAL_FIELDS, "id": ID_FIELDS}
+# what the CV preview may fill (cv_parse): never gender, salary, ID or bank details
+CV_FIELDS = {
+	"personal": tuple(f for f in PERSONAL_FIELDS if f != "gender"),
+	"professional": ("headline", "current_employer", "summary"),
+}
 TABLES = {
 	"skills": ("skill", "level", "years"),
 	"experience": ("company", "designation", "from_date", "to_date", "currently_working", "location", "description"),
@@ -325,6 +330,9 @@ def session_payload():
 		"allow_registration": cint(s.allow_registration),
 		"registration_note": s.registration_note,
 		"max_file_size_mb": cint(s.max_file_size_mb) or 5,
+		"cv_autofill": cint(s.cv_autofill_enabled),
+		# a camera scan is a picture-only PDF: offered only when OCR can read it
+		"cv_scan": 1 if ats.ocr_available() else 0,
 		"company": company,
 		"company_name": company_name,
 		"currency": frappe.get_cached_value("Company", company, "default_currency") if company else None,
@@ -732,6 +740,69 @@ def upload(kind, document_type=None, job_offer=None):
 		if kind == "resume":
 			profile.resume_updated_on = now_datetime()
 	profile.save(ignore_permissions=True)
+	return _profile_payload(profile)
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=30, seconds=60 * 60)
+def parse_cv():
+	"""The details read from the candidate's CV (cv_parse), for the preview
+	shown after an upload. Nothing is saved: see apply_cv_draft."""
+	profile = _profile()
+	if not cint(settings().cv_autofill_enabled):
+		frappe.throw(_("Filling the profile from the CV is switched off."))
+	if not profile.resume:
+		frappe.throw(_("Upload your CV first."))
+	return cv_parse.draft_for(profile)
+
+
+def _row_key(section, row):
+	"""Rows the profile already has are not added twice."""
+	if section == "skills":  # as the preview (CvPreview skillKey): C, C++ and C# stay apart
+		return re.sub(r"[^a-z0-9+#]", "", (row.get("skill") or "").lower())
+	if section == "experience":
+		return ((row.get("company") or "").strip().lower(), str(row.get("from_date") or "")[:7])
+	return re.sub(r"\W", "", (row.get("qualification") or "").lower())
+
+
+@frappe.whitelist(methods=["POST"])
+def apply_cv_draft(data):
+	"""Save what the candidate kept in the CV preview, in one save. Fields are
+	only set, never cleared; rows are added to the ones already there."""
+	profile = _profile()
+	if not cint(settings().cv_autofill_enabled):
+		frappe.throw(_("Filling the profile from the CV is switched off."))
+	data = frappe.parse_json(data) if isinstance(data, str) else (data or {})
+	if not isinstance(data, dict):
+		frappe.throw(_("Nothing to save."))
+
+	for section, fields in CV_FIELDS.items():
+		values = data.get(section)
+		if isinstance(values, dict):
+			for field in fields:
+				value = _clean(values.get(field))
+				if value not in (None, ""):
+					profile.set(field, value)
+
+	for section, fields in TABLES.items():
+		rows = data.get(section)
+		if not isinstance(rows, list):
+			continue
+		have = {_row_key(section, row) for row in profile.get(section)}
+		for row in rows:
+			if not isinstance(row, dict) or len(profile.get(section)) >= 50:
+				continue
+			values = {field: _clean(row.get(field)) for field in fields}
+			if _row_key(section, values) in have:
+				continue
+			have.add(_row_key(section, values))
+			profile.append(section, values)
+
+	profile.save(ignore_permissions=True)
+	if isinstance(data.get("personal"), dict):  # keep the account name in step, as save_profile does
+		frappe.db.set_value(
+			"User", profile.user, {"first_name": profile.first_name, "last_name": profile.last_name}, update_modified=False
+		)
 	return _profile_payload(profile)
 
 

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV Autofill: Setup, Use and Test Guide</title>
+<style>
+@page {
+  size: A4;
+  margin: 15mm 15mm 17mm 15mm;
+  @bottom-left { content: "OERP Careers  |  CV Autofill: setup, use and test guide  |  Version 1.0 draft"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #7b8794; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #7b8794; }
+}
+@page :first {
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.5; color: #1f2933; counter-reset: fig; }
+@media screen { body { max-width: 190mm; margin: 0 auto; padding: 10mm 0 20mm; } section.chapter { margin-top: 14mm; } }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+h1, h2, h3, h4 { color: #102a43; line-height: 1.25; }
+section.chapter { break-before: page; }
+h2 { font-size: 18pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #d9e2ec; }
+h2 .num { color: #1d5fbf; margin-right: 2.5mm; }
+h3 { font-size: 12.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+h3 + p, h3 + ol, h3 + ul, h3 + table { break-before: avoid; }
+p { margin: 0 0 2.5mm; }
+ul { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+.lead { font-size: 11pt; color: #334e68; margin-bottom: 4mm; }
+figure { margin: 3mm 0 5mm; break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; }
+figure.shot { counter-increment: fig; text-align: center; }
+figure.shot img { max-width: 100%; max-height: 112mm; border: 1px solid #d9e2ec; border-radius: 2mm; display: block; margin: 0 auto; }
+figure.shot.small img { max-height: 92mm; }
+figure.shot.dlg img { max-width: 140mm; }
+figure.shot.dlg figcaption { max-width: 140mm; margin-left: auto; margin-right: auto; }
+figcaption { font-size: 8.5pt; color: #627d98; margin-top: 1.5mm; text-align: left; }
+figure.shot > figcaption::before { content: "Figure " counter(fig) ". "; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.2mm; border-bottom: 1px solid #e4e7eb; }
+th { background: #f0f4f8; font-weight: 600; color: #243b53; }
+tr { break-inside: avoid; }
+td.c { text-align: center; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 2mm 0 4mm; }
+.steps > li { counter-increment: step; position: relative; padding: 0.4mm 0 2.2mm 9.5mm; break-inside: avoid; margin: 0; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.6mm; width: 6.2mm; height: 6.2mm; border-radius: 50%; background: #1d5fbf; color: #fff; font-weight: 700; font-size: 8.5pt; text-align: center; line-height: 6.2mm; }
+.steps.admin > li::before { background: #334e68; }
+.ui { font-weight: 600; background: #f0f4f8; border: 1px solid #d9e2ec; border-radius: 1mm; padding: 0 1.2mm; white-space: nowrap; }
+.msg { font-size: 8.9pt; color: #243b53; background: #fffbea; border-left: 3px solid #f0b429; padding: 1mm 2mm; display: block; margin-top: 1mm; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f0f4f8; border-radius: 1mm; padding: 0 1mm; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f0f4f8; border: 1px solid #d9e2ec; border-radius: 1.5mm; padding: 2mm 3mm; margin: 1mm 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+.callout { border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; font-size: 9.6pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout .t { display: block; font-weight: 700; margin-bottom: 1mm; }
+.callout.tip { background: #e8f0fc; border-left: 4px solid #1d5fbf; }
+.callout.warn { background: #fdf3e1; border-left: 4px solid #975a16; }
+.callout.ok { background: #e6f4f2; border-left: 4px solid #0f766e; }
+.tag { display: inline-block; border-radius: 10mm; padding: 0.1mm 2.2mm; font-size: 8pt; font-weight: 600; white-space: nowrap; border: 1px solid; }
+.tag.new { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+.tag.chg { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+.small { font-size: 8.8pt; color: #52606d; }
+.keep { break-inside: avoid; }
+.path { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; word-break: break-all; }
+.box { display: inline-block; width: 4mm; height: 4mm; border: 1px solid #829ab1; border-radius: 0.8mm; }
+
+/* cover */
+.cover { height: 262mm; display: flex; flex-direction: column; }
+.cover .band { background: #102a43; color: #fff; border-radius: 3mm; padding: 16mm 14mm 13mm; }
+.cover .kicker { font-size: 10pt; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb3c8; margin-bottom: 5mm; }
+.cover h1 { color: #fff; font-size: 28pt; margin: 0 0 5mm; line-height: 1.12; }
+.cover .sub { font-size: 12.5pt; color: #d9e2ec; margin: 0; max-width: 155mm; }
+.cover .strip { margin: 9mm 0 7mm; }
+.cover h3 { margin-top: 0; }
+.cover .meta { margin-top: auto; font-size: 9pt; color: #52606d; border-top: 1px solid #d9e2ec; padding-top: 3mm; }
+.toc { columns: 2; column-gap: 8mm; font-size: 9.8pt; margin: 0; padding-left: 6mm; }
+.toc li { break-inside: avoid; margin-bottom: 0.8mm; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="band">
+    <div class="kicker">OERP Careers &nbsp;|&nbsp; Setup, use and test guide</div>
+    <h1>CV Autofill</h1>
+    <p class="sub">After a candidate uploads a CV, the portal reads it and fills in the profile for the candidate to check. This guide shows how candidates use it, how to switch it on, how to read scanned CVs with free OCR, how to scan a printed CV with the camera, and how to test it. It also lists every file that was changed.</p>
+  </div>
+
+  <figure class="strip">
+    <svg viewBox="0 0 800 92" role="img" aria-label="Upload, Read, Check, Save, Apply">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#829ab1"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+        <rect x="0" y="16" width="136" height="58" rx="8" fill="#e8f0fc" stroke="#1d5fbf"/><text x="68" y="41" font-weight="700" fill="#102a43">1. Upload</text><text x="68" y="59" font-size="11" fill="#334e68">PDF or Word CV</text>
+        <line x1="136" y1="45" x2="164" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="166" y="16" width="136" height="58" rx="8" fill="#fdf3e1" stroke="#975a16" stroke-dasharray="5 3"/><text x="234" y="41" font-weight="700" fill="#102a43">2. Read</text><text x="234" y="59" font-size="11" fill="#334e68">rules, OCR for scans</text>
+        <line x1="302" y1="45" x2="330" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="332" y="16" width="136" height="58" rx="8" fill="#e8f0fc" stroke="#1d5fbf"/><text x="400" y="41" font-weight="700" fill="#102a43">3. Check</text><text x="400" y="59" font-size="11" fill="#334e68">edit, untick</text>
+        <line x1="468" y1="45" x2="496" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="498" y="16" width="136" height="58" rx="8" fill="#e8f0fc" stroke="#1d5fbf"/><text x="566" y="41" font-weight="700" fill="#102a43">4. Save</text><text x="566" y="59" font-size="11" fill="#334e68">into the profile</text>
+        <line x1="634" y1="45" x2="662" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="664" y="16" width="136" height="58" rx="8" fill="#e6f4f2" stroke="#0f766e"/><text x="732" y="41" font-weight="700" fill="#102a43">5. Apply</text><text x="732" y="59" font-size="11" fill="#334e68">profile complete</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>Which parts should I read?</h3>
+  <table>
+    <tr><th style="width:34%">You are</th><th>Read</th></tr>
+    <tr><td>Candidate (or HR helping one)</td><td>Chapter 5 (use it) and the tips at its end.</td></tr>
+    <tr><td>HR team</td><td>Chapter 1, then chapter 5.</td></tr>
+    <tr><td>Developer or administrator</td><td>Chapters 1 to 4 (what it is, the changed files, switch on, OCR), then 7 and 8.</td></tr>
+    <tr><td>Tester</td><td>Chapter 5 (use it) and chapter 6 (the test list).</td></tr>
+  </table>
+
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li>What CV autofill does</li>
+    <li>What was changed (files)</li>
+    <li>Switch it on</li>
+    <li>Scanned CVs: free OCR (Tesseract)</li>
+    <li>Use it (candidates)</li>
+    <li>Test list</li>
+    <li>Problems and fixes</li>
+    <li>Switch it off</li>
+  </ol>
+
+  <div class="callout warn"><span class="t">OCR tested on made-up scans only</span>
+  <p>The preview, saving and OCR were tested through the portal on oilgas.com (end of chapter 6). With Tesseract 4.1.1, a full made-up CV page scanned to a picture went from upload to preview in 2.8 seconds, with the same details as the digital file. Real scans (photos, poor copies, several pages) were not measured yet: tests 12 and 13 in chapter 6 do that.</p></div>
+
+  <div class="meta">Version 1.0, draft for review &nbsp;|&nbsp; 21 December 2026 &nbsp;|&nbsp; Applies to the oerp_careers app on Frappe, ERPNext and HRMS version 16. The CVs in the screenshots are made up (candidate "Anjali Menon"); the temporary test accounts used for them were deleted afterwards.</div>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<section class="chapter">
+  <h2><span class="num">1</span>What CV autofill does</h2>
+  <p class="lead">A candidate uploads a CV on the profile page. The portal reads the CV and opens a preview with the details it found. The candidate corrects what is wrong, unticks what they do not want, and saves. Nothing goes into the profile before that.</p>
+
+  <table>
+    <tr><th style="width:50%">It reads</th><th>It never reads</th></tr>
+    <tr>
+      <td><ul>
+        <li><b>Personal</b>: first and last name, mobile number, current city and country, address, LinkedIn and portfolio links</li>
+        <li><b>Date of birth</b> and <b>nationality</b>, only when the CV labels them (for example "Date of Birth: 12/03/1990")</li>
+        <li><b>Professional</b>: headline, current employer, summary ("About me")</li>
+        <li><b>Skills</b>: up to 30</li>
+        <li><b>Work experience</b>: company, job title, from and to dates, current job, location, what you did; up to 10 jobs</li>
+        <li><b>Education</b>: qualification, level, institution, specialisation, year of passing, score; up to 10 rows</li>
+      </ul></td>
+      <td><ul>
+        <li>E-mail: it is the candidate's login</li>
+        <li>Gender: never guessed</li>
+        <li>Current or expected salary, notice period</li>
+        <li>ID type, ID number, ID proof</li>
+        <li>Bank details and the other joining details</li>
+        <li>Total experience: the profile works it out from the jobs, unless the candidate typed a number</li>
+        <li>The "I am a fresher" tick: a CV with no jobs found may just be a CV the rules could not read</li>
+        <li>Skill level and years</li>
+      </ul></td>
+    </tr>
+  </table>
+
+  <h3>Three rules that keep the profile safe</h3>
+  <ul>
+    <li><b>Nothing is saved without the candidate.</b> The preview only shows what was found. <span class="ui">Skip</span> closes it and changes nothing but the CV itself.</li>
+    <li><b>What the candidate typed wins.</b> Empty profile fields are ticked. A field the candidate already filled keeps its value: the CV's value is shown unticked, with <i>In your profile now: ...</i> under it. A value that is the same in both is not shown at all.</li>
+    <li><b>Rows are added, never replaced.</b> Jobs, qualifications and skills from the CV are added to the ones in the profile. Rows already there are not added twice (same company and start month; same qualification; same skill name, ignoring case and spaces). When the profile already has jobs or qualifications, the CV's ones come unticked.</li>
+  </ul>
+
+  <h3>How it reads a CV: rules, no AI</h3>
+  <ul>
+    <li>It looks for patterns: phone numbers, links, dates such as "Jan 2019 - Present", the CV's own headings ("Work Experience", "Education", "Skills", ...), degree words (B.Tech, MBA, Ph.D, Diploma, SSLC, 12th, ...) and the names in your site's <b>Skill</b> list.</li>
+    <li><b>Nothing is sent outside your server.</b> No AI model, no subscription, no internet.</li>
+    <li>Digital PDF and Word (.docx) CVs need nothing extra. <b>Scanned</b> PDFs (a picture of the pages) need the free OCR program Tesseract on the server (chapter 4). From a Word file only the main text is read: not the page header or footer, and not text inside pictures.</li>
+    <li>A candidate with only a printed CV can <b>scan it with the camera</b> of a phone or computer (chapter 5). The photos become a PDF that OCR reads, so this needs Tesseract too.</li>
+  </ul>
+
+  <div class="callout warn"><span class="t">Rules are not perfect</span>
+  <p>Contact details and skills come out well. Work history and education depend on how the CV is laid out: two columns, tables or unusual headings can mix up lines, so rows are often only partly filled or need a correction. That is why the candidate always sees the preview first. HR should treat a profile like any profile the candidate typed: the candidate confirmed it.</p></div>
+
+  <h3>For HR</h3>
+  <ul>
+    <li>Nothing changes in the desk except one setting (chapter 3). Profiles simply arrive more complete.</li>
+    <li>The ATS score also gains: the text of a scanned CV, read by OCR at upload, is kept on the profile and used for the score. Without OCR a scanned CV gives the ATS no text.</li>
+    <li>The OCR text belongs to the CV the profile holds now. When HR re-scores or shortlists an application whose CV the candidate has since replaced, that older CV is read again without OCR: a scanned one then counts as unreadable.</li>
+  </ul>
+</section>
+
+<!-- ============================== 2 ============================== -->
+<section class="chapter">
+  <h2><span class="num">2</span>What was changed (files)</h2>
+
+  <div class="callout ok"><span class="t">Frappe, ERPNext and HRMS were not changed</span>
+  <p>Checked on 21 December 2026 with <code>git status</code>: <code>apps/frappe</code>, <code>apps/erpnext</code> and <code>apps/hrms</code> have 0 changed files. Every change is inside the <b>oerp_careers</b> app.</p></div>
+
+  <p>The changes are <b>not committed yet</b>. The last commit in <code>apps/oerp_careers</code> is still <code>8e81afb</code> "Initial commit - OERP Careers" (15 December 2026). The Job Description Assistant changes are not committed either, and some files hold both (marked <b>*</b> below): commit with care.</p>
+  <pre>cd ~/oerp-v16-bench/apps/oerp_careers
+git status
+git diff</pre>
+
+  <h3>A. Server (Python)</h3>
+  <table>
+    <tr><th style="width:47%">File (inside apps/oerp_careers)</th><th style="width:11%">Type</th><th>What it does</th></tr>
+    <tr><td class="path">oerp_careers/cv_parse.py</td><td><span class="tag new">New</span></td><td>Reads the CV text and returns what it found, in profile terms. Rules only. Saves nothing.</td></tr>
+    <tr><td class="path">oerp_careers/api.py</td><td><span class="tag chg">Changed</span></td><td>Two new portal functions: <code>parse_cv</code> (the preview; at most 30 per hour) and <code>apply_cv_draft</code> (saves what the candidate kept, in one save). Both refuse when CV autofill is off. Tells the portal whether CV autofill is on, and whether the server has OCR (for the camera scan).</td></tr>
+    <tr><td class="path">oerp_careers/ats.py</td><td><span class="tag chg">Changed</span></td><td>OCR: a PDF with almost no text is read with Tesseract, when it is installed, within a 90-second budget. If OCR fails, the text already read is kept.</td></tr>
+    <tr><td class="path">oerp_careers/oerp_careers/doctype/candidate_profile/candidate_profile.py</td><td><span class="tag chg">Changed</span></td><td>The profile's CV text is read with OCR when needed (one line).</td></tr>
+    <tr><td class="path">oerp_careers/oerp_careers/doctype/candidate_portal_settings/candidate_portal_settings.json</td><td><span class="tag chg">Changed</span> *</td><td>New section <b>CV Autofill</b> in Candidate Portal Settings.</td></tr>
+    <tr><td class="path">oerp_careers/install.py</td><td><span class="tag chg">Changed</span> *</td><td>New sites: CV autofill on.</td></tr>
+    <tr><td class="path">oerp_careers/patches.txt<br>oerp_careers/patches/enable_cv_autofill.py</td><td><span class="tag chg">Changed</span> *<br><span class="tag new">New</span></td><td>Sites that already have the app: switches CV autofill on at the next migrate.</td></tr>
+    <tr><td class="path">oerp_careers/preflight.py</td><td><span class="tag chg">Changed</span> *</td><td>The pre-install check notes when Tesseract is missing.</td></tr>
+    <tr><td class="path">pyproject.toml</td><td><span class="tag chg">Changed</span> *</td><td>Declares <code>pdfminer.six</code> (reads PDF CVs) and <code>pypdfium2</code> (turns PDF pages into images for OCR). The list was empty before.</td></tr>
+    <tr><td class="path">oerp_careers/tests/__init__.py<br>oerp_careers/tests/test_cv_parse.py<br>oerp_careers/tests/test_cv_apply.py</td><td><span class="tag new">New</span></td><td>16 tests: 13 for the reading rules, with two made-up CVs, and 3 for the duplicate check when saving. No site needed.</td></tr>
+    <tr><td class="path">README.md</td><td><span class="tag chg">Changed</span> *</td><td>New section "CV autofill and scanned CVs".</td></tr>
+  </table>
+
+  <h3>B. Portal (React)</h3>
+  <table>
+    <tr><th style="width:47%">File (inside apps/oerp_careers)</th><th style="width:11%">Type</th><th>What it does</th></tr>
+    <tr><td class="path">careers/src/components/CvScan.tsx</td><td><span class="tag new">New</span></td><td>The window "Scan your CV with the camera": live camera or photos, up to 4 pages, turn and remove pages.</td></tr>
+    <tr><td class="path">careers/src/lib/scanPdf.ts</td><td><span class="tag new">New</span></td><td>Makes the photos grey and sharper in contrast for OCR, and joins them into one PDF in the browser. No extra library.</td></tr>
+    <tr><td class="path">careers/src/components/CvPreview.tsx</td><td><span class="tag new">New</span></td><td>The preview window "Check the details from your CV".</td></tr>
+    <tr><td class="path">careers/src/lib/profileFields.ts</td><td><span class="tag new">New</span></td><td>The profile form fields, moved out of the profile page so the page and the preview share them.</td></tr>
+    <tr><td class="path">careers/src/pages/Profile.tsx</td><td><span class="tag chg">Changed</span></td><td>Opens the preview after a CV upload; new buttons <span class="ui">Fill my profile from this CV</span> and <span class="ui">Scan with camera</span>.</td></tr>
+    <tr><td class="path">careers/src/components/feedback.tsx</td><td><span class="tag chg">Changed</span></td><td>Windows can be wider (for the job and education rows).</td></tr>
+    <tr><td class="path">careers/src/lib/types.ts<br>careers/src/lib/boot.ts</td><td><span class="tag chg">Changed</span></td><td>Types for the preview and the on/off flag.</td></tr>
+  </table>
+  <p class="small">In total for CV autofill: 13 changed files and 9 new files, this guide not counted. <code>preflight.py</code> is itself new from the Job Description Assistant round, so <code>git status</code> lists it as untracked.</p>
+
+  <h3>C. Changes made on the oilgas.com site</h3>
+  <ul>
+    <li>21 December 2026: <code>bench setup requirements</code>, then <code>bench --site oilgas.com migrate</code> at 12:33. Both oerp_careers patches ran (<code>portal_only_candidate_emails</code> and <code>enable_cv_autofill</code>), so CV autofill is on there.</li>
+    <li>The portal was rebuilt with <code>yarn build</code> in <code>apps/oerp_careers</code> at 12:39, so the site serves the new preview. CVs uploaded before that, in a portal page opened before that, got no preview: reload the page and use <span class="ui">Fill my profile from this CV</span>.</li>
+    <li>Tesseract 4.1.1 is installed, with English.</li>
+    <li>For the screenshots, a temporary test candidate and a temporary test admin were created, used with made-up CVs, and deleted afterwards with their profile, files, contacts and sessions.</li>
+  </ul>
+</section>
+
+<!-- ============================== 3 ============================== -->
+<section class="chapter">
+  <h2><span class="num">3</span>Switch it on</h2>
+  <p class="lead">CV autofill is on by default. On a site that already has the app, it switches on with the next migrate. Scanned CVs also need chapter 4.</p>
+
+  <h3>Step 1. Update the site</h3>
+  <ol class="steps admin">
+    <li>Install the Python part (<code>pypdfium2</code>; this bench already has it):
+      <pre>cd ~/oerp-v16-bench
+bench setup requirements --python</pre></li>
+    <li>Migrate the site. This adds the <b>CV Autofill</b> section to the settings and switches it on. It also runs the email patch from the Job Description Assistant round, if that has not run yet (see that guide). Done on oilgas.com on 21 December 2026.
+      <pre>bench --site oilgas.com migrate</pre></li>
+    <li>Rebuild the portal:
+      <pre>cd ~/oerp-v16-bench/apps/oerp_careers
+yarn build</pre>
+      <span class="msg">On this bench <code>bench build</code> stops with <i>The engine "node" is incompatible with this module. Expected version "&gt;=24". Got "20.20.2"</i>. That is Frappe's own build step and needs Node 24; it is not caused by CV autofill. <code>yarn build</code> in the app folder builds the portal on Node 20. Upgrade Node to 24 to use <code>bench build</code> again.</span></li>
+    <li>Production servers only: <code>bench restart</code>. In development, <code>bench start</code> picks up the Python changes by itself.</li>
+  </ol>
+
+  <h3>Step 2. Check the setting</h3>
+  <ol class="steps admin">
+    <li>In the desk, search for <span class="ui">Candidate Portal Settings</span> and open it. Only System Managers and HR Managers can change it.</li>
+    <li>Scroll to the section <span class="ui">CV Autofill</span>. <span class="ui">Fill the Profile from the Uploaded CV</span> should be ticked.</li>
+  </ol>
+  <figure class="shot small"><img src="img/cv-01-settings.png" alt="CV Autofill settings"><figcaption>The CV Autofill section in Candidate Portal Settings.</figcaption></figure>
+
+  <div class="callout tip"><span class="t">Candidates see it on their next page load</span>
+  <p>The portal reads the setting when a page loads. A candidate who has the portal open sees the change after a reload.</p></div>
+</section>
+
+<!-- ============================== 4 ============================== -->
+<section class="chapter">
+  <h2><span class="num">4</span>Scanned CVs: free OCR (Tesseract)</h2>
+  <p class="lead">A scanned PDF is a picture of the pages: there is no text in it to read. OCR (optical character recognition) turns the picture back into text. CV autofill uses <b>Tesseract</b>, a free, open-source OCR program (Apache 2.0 licence) that runs on your own server.</p>
+
+  <h3>Do I need it?</h3>
+  <ul>
+    <li><b>No</b>, for CVs saved as PDF or Word from Word, Google Docs or a CV website. They already contain text.</li>
+    <li><b>Yes</b>, for CVs that were printed and scanned, or photographed and turned into a PDF. Without Tesseract these give no text: the preview says it could not read the CV, and the ATS score finds nothing in it.</li>
+  </ul>
+
+  <h3>Install it (once per server)</h3>
+  <ol class="steps admin">
+    <li>Open the Ubuntu terminal of the bench server and install it (asks for the sudo password; English is included):
+      <pre>sudo apt install tesseract-ocr</pre></li>
+    <li>Check it: <code>tesseract --version</code> prints the version.</li>
+    <li>Nothing else to switch on: the app finds Tesseract by itself. The pre-install check (<code>bench --site SITE execute oerp_careers.preflight.run</code>) no longer reports it missing.</li>
+  </ol>
+
+  <h3>How OCR works here</h3>
+  <table class="keep">
+    <tr><th style="width:34%">When</th><th>A PDF CV gives less than 100 characters of text: it is taken to be a scan.</th></tr>
+    <tr><td>What is read</td><td>The first 4 pages, drawn as images at 300 dpi, in English.</td></tr>
+    <tr><td>Time limits</td><td>At most 90 seconds for all pages together: a page still being read then is cut off, and the pages already read are kept. A single page that takes more than 40 seconds ends the reading too. So the upload stays under the 120-second request limit of a production bench.</td></tr>
+    <tr><td>How much text counts</td><td>Under 100 characters: OCR is tried. Under 50: the preview says it could not read the CV. 300 or more: the ATS counts the CV as readable.</td></tr>
+    <tr><td>When it runs</td><td>Once, during the upload: the candidate's <span class="ui">Uploading...</span> button waits for it. The text is kept on the profile (field <b>CV Text</b>), so the preview and the ATS score use it without reading the CV again.</td></tr>
+    <tr><td>Word files</td><td>No OCR. Only the main text of a .docx is read: not the page header or footer, and not text inside pictures. A Word file that only holds a pasted scan gives no text.</td></tr>
+    <tr><td>Camera scans</td><td>A CV scanned with the camera (chapter 5) is a PDF of pictures, read with OCR like any scan. Without Tesseract the <span class="ui">Scan with camera</span> button is not shown.</td></tr>
+  </table>
+
+  <div class="callout warn"><span class="t">Measured on made-up scans only</span>
+  <p>On oilgas.com (Tesseract 4.1.1, 21 December 2026), a full made-up CV page, scanned to a PDF that holds only a picture, went from upload to preview in 2.8 seconds through the portal, with the same details as the digital file (figure below). Photos taken at an angle or in poor light, and pages of small print, read worse and slower with any OCR. Measure real scanned CVs with tests 12 and 13 in chapter 6 before you tell candidates that scans are fine.</p></div>
+  <figure class="shot dlg"><img src="img/cv-10-scanned.png" alt="Scanned CV read with OCR"><figcaption>A scanned copy of the newer test CV, read with OCR. The profile already had the older CV, so what differs comes unticked, exactly as for the digital file.</figcaption></figure>
+
+  <h3>Other languages</h3>
+  <p>Only English is read. Other languages need their Tesseract language pack (for example <code>sudo apt install tesseract-ocr-hin</code> for Hindi) <b>and</b> a small change in <code>ats.py</code>, which asks Tesseract for English only (<code>-l eng</code>).</p>
+</section>
+
+<!-- ============================== 5 ============================== -->
+<section class="chapter">
+  <h2><span class="num">5</span>Use it (candidates)</h2>
+
+  <h3>Steps</h3>
+  <ol class="steps">
+    <li>Sign in to the careers portal and open <span class="ui">My profile</span>, tab <span class="ui">CV &amp; ID</span>. Click <span class="ui">Upload CV</span> (or <span class="ui">Replace CV</span>) and choose the CV: PDF or Word (.docx), at most the size shown in the settings (5 MB unless HR changed it).</li>
+  </ol>
+  <figure class="shot small"><img src="img/cv-02-cv-tab.png" alt="CV tab"><figcaption>The CV &amp; ID tab with a CV uploaded. <span class="ui">Fill my profile from this CV</span> opens the preview again at any time.</figcaption></figure>
+
+  <ol class="steps" start="2" style="counter-reset: step 1">
+    <li>The CV is saved first (<i>CV uploaded.</i>). Then the window <span class="ui">Check the details from your CV</span> opens by itself and shows <i>Reading your CV...</i> for a moment.</li>
+    <li>Check <b>Your details</b>. Each field has a tick box:
+      <ul>
+        <li>Ticked: it will be saved. Fields that are empty in your profile come ticked.</li>
+        <li>Unticked: it will not be saved. A field you already filled comes unticked, with <i>In your profile now: ...</i> under it. Tick it only if the CV's value is the right one.</li>
+        <li>Correct a value by typing in the field; that ticks it.</li>
+      </ul></li>
+  </ol>
+  <figure class="shot dlg"><img src="img/cv-04-details.png" alt="Preview, your details"><figcaption>The preview for a new profile: everything found that the profile does not have yet comes ticked.</figcaption></figure>
+
+  <ol class="steps" start="4" style="counter-reset: step 3">
+    <li><b>Skills</b>: click a skill to leave it out (it is struck through). Skills already in your profile are not shown.</li>
+    <li><b>Work experience</b> and <b>Education</b>: the rows work like the profile page. Change any field, remove a row with the bin icon, or add one. <span class="ui">Add these jobs to my profile</span> and <span class="ui">Add these qualifications to my profile</span> decide whether the rows are saved. While a box is unticked its rows are hidden: tick it to see them.</li>
+  </ol>
+  <figure class="shot dlg"><img src="img/cv-05-skills-jobs.png" alt="Preview, skills and jobs"><figcaption>Skills and work experience in the preview. Each job can be corrected before it is saved.</figcaption></figure>
+  <figure class="shot dlg"><img src="img/cv-06-education.png" alt="Preview, education"><figcaption>Education, and the buttons at the bottom of the window.</figcaption></figure>
+
+  <ol class="steps" start="6" style="counter-reset: step 5">
+    <li>Click <span class="ui">Save to my profile</span>. The profile shows the new details and <i>Your profile was updated from your CV.</i> The profile completion goes up. Or click <span class="ui">Skip</span>: the CV is kept, nothing else changes.</li>
+  </ol>
+  <figure class="shot small"><img src="img/cv-07-profile-filled.png" alt="Profile filled"><figcaption>The profile after saving: details, skills and work history filled from the CV.</figcaption></figure>
+
+  <h3>Later: a new CV, or open the preview again</h3>
+  <ul>
+    <li><span class="ui">Fill my profile from this CV</span> on the CV &amp; ID tab opens the preview again for the CV you have. If everything is already in your profile, it says <i>Nothing new found</i>.</li>
+    <li>Upload a newer CV with <span class="ui">Replace CV</span>. The preview shows only what is new. Your own values stay unless you tick the CV's. New jobs come unticked and hidden, because your profile already has jobs: tick <span class="ui">Add these jobs to my profile</span> to see and add them.</li>
+    <li>Jobs already in your profile are not changed. If the new CV says a job has ended, set its end date on the profile page (<span class="ui">Work experience</span>, <span class="ui">Edit</span>).</li>
+    <li>If you ticked <i>I am a fresher</i>, jobs from your CV are still added. Untick it on the profile page if you are not a fresher any more.</li>
+    <li>Applications you already sent keep the CV you used then.</li>
+  </ul>
+  <figure class="shot dlg"><img src="img/cv-09-updated-cv.png" alt="Updated CV"><figcaption>A newer CV: what differs from the profile comes unticked, with the profile's value under it. Only the new skill is offered. The jobs stay hidden until <span class="ui">Add these jobs to my profile</span> is ticked.</figcaption></figure>
+  <figure class="shot dlg"><img src="img/cv-08-nothing-new.png" alt="Nothing new found"><figcaption><span class="ui">Fill my profile from this CV</span> for a CV whose details are all in the profile already.</figcaption></figure>
+
+  <h3>Only on paper? Scan it with the camera</h3>
+  <p>Shown when the server has OCR (chapter 4). Works on a phone and on a computer with a camera.</p>
+  <ol class="steps">
+    <li>On the <span class="ui">CV &amp; ID</span> tab click <span class="ui">Scan with camera</span>. Allow the camera when the browser asks.</li>
+    <li>Lay the first page flat in good light and hold the camera straight above it, so the page fills the picture. Click <span class="ui">Take photo of page 1</span>, then the same for the next pages: up to 4 pages, in order.
+      <span class="msg">Or click <span class="ui">Add photos</span>: on a phone it lets you take each photo with the camera or pick it from the gallery; on a computer, choose photos of the pages.</span></li>
+    <li>Check the small pictures. Turn a page taken sideways with the turn icon; remove a bad one with the bin icon and take it again.</li>
+    <li>Click <span class="ui">Use as my CV</span> (or <span class="ui">Use these 2 pages as my CV</span>). The pages become one PDF, uploaded as your CV: it replaces the current one. The text is read from the photos, and then the details are shown to check, as for any CV.</li>
+  </ol>
+  <div class="callout warn"><span class="t">The live camera needs https</span>
+  <p>Browsers open the camera only on pages served over <b>https</b> (or on <code>localhost</code>). On a plain <code>http://</code> address the window says <i>The camera cannot be opened from this page. Use Add photos: on a phone it lets you take each photo with the camera.</i> <span class="ui">Add photos</span> works everywhere.</p></div>
+
+  <h3>Tips for a CV that reads well</h3>
+  <ul>
+    <li>Save the CV as PDF or Word from the program you wrote it in. Do not upload a scan or a photo when you have the file.</li>
+    <li>One column, with clear headings: <i>Summary</i>, <i>Work Experience</i>, <i>Education</i>, <i>Skills</i>.</li>
+    <li>Put each job's dates on the job's own line, for example <i>Bharat Refineries Ltd, Kochi | Jan 2019 - Present</i>.</li>
+    <li>List skills separated by commas, for example <i>Aspen HYSYS, HAZOP, MS Excel</i>.</li>
+    <li>Write <i>Date of Birth:</i> and <i>Nationality:</i> in front of those details if you want them read.</li>
+    <li>In a Word CV, do not put your name and phone only in the page header: the header is not read.</li>
+  </ul>
+</section>
+
+<!-- ============================== 6 ============================== -->
+<section class="chapter">
+  <h2><span class="num">6</span>Test list</h2>
+  <p class="lead">Work through the list and tick each line. Use a test candidate with a made-up CV; do not upload real people's CVs to test, and do not change the passwords of the sample candidates or of real users.</p>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:38%">Do this</th><th>You should see</th><th style="width:7%">OK</th></tr>
+    <tr><td>1</td><td>Candidate Portal Settings, section CV Autofill</td><td><span class="ui">Fill the Profile from the Uploaded CV</span> ticked.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>2</td><td>New test candidate: upload a PDF CV saved from Word or Google Docs</td><td>"CV uploaded.", then the preview opens by itself with the details.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>3</td><td>Look at Your details</td><td>Empty profile fields ticked. The name typed at registration is not shown when the CV has the same name. E-mail, gender and salary are never shown.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>4</td><td>Untick one field, change another, click one skill</td><td>After saving: the unticked field and the skill are not in the profile; the changed field has your value.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>5</td><td>Save to my profile</td><td>"Your profile was updated from your CV."; jobs, education and skills on the profile; completion higher.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>6</td><td>CV &amp; ID: Fill my profile from this CV</td><td>Only what test 4 left out or changed: the unticked field, the changed field and the skill. (Had everything been saved as offered: "Nothing new found".)</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>7</td><td>Replace CV with a newer CV (new phone, one new job)</td><td>Phone unticked with "In your profile now: ...". Jobs hidden until you tick <span class="ui">Add these jobs to my profile</span>; then only the new job is offered. No job twice after saving.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>8</td><td>In the preview, with the jobs ticked, empty a job's Company, then save</td><td>"Work experience, row 1: fill in Company." Nothing saved.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>9</td><td>Upload the CV as Word (.docx)</td><td>Same as a PDF.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>10</td><td>Skip</td><td>The window closes; the CV is the new one; nothing else changed.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>11</td><td>Without Tesseract: upload a scanned PDF</td><td>"We could not read the text in this CV".</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>12</td><td>Install Tesseract (chapter 4), upload a scanned PDF of 1 to 2 pages</td><td>The preview with details. Write down how many seconds the upload took: ______</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>13</td><td>Quality: scanned CVs of three different layouts</td><td>Note what was wrong or missing: ______</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>14</td><td>With the scanned CV of test 12, apply for an opening; in the desk, open the Job Applicant</td><td>ATS breakdown: "CV readable yes". This needs at least 300 characters of CV text, so use a full CV page, not a few lines.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>15</td><td>Untick the setting, save, reload the portal, upload a CV</td><td>No preview, no <span class="ui">Fill my profile from this CV</span> button.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>16</td><td>Developer: the rule tests
+      <pre>cd ~/oerp-v16-bench/apps/oerp_careers
+../../env/bin/python -m unittest oerp_careers.tests.test_cv_parse oerp_careers.tests.test_cv_apply</pre></td><td>"Ran 16 tests ... OK"</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>17</td><td>On https (or localhost), with a camera: <span class="ui">Scan with camera</span>, take 2 pages, <span class="ui">Use these 2 pages as my CV</span></td><td>"CV uploaded.", then the preview with the details of the printed CV. The CV is a file <code>cv-scan-</code><i>date</i><code>.pdf</code> with 2 pages.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>18</td><td>On a phone: <span class="ui">Scan with camera</span>, <span class="ui">Add photos</span>, take the photos with the camera</td><td>As test 17.</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>19</td><td>Turn a page, remove a page, try to add a 5th page</td><td>The picture turns; the page goes; no 5th page ("Remove a page to add another").</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>20</td><td>On a plain http address</td><td>"The camera cannot be opened from this page..."; <span class="ui">Add photos</span> still works.</td><td class="c"><span class="box"></span></td></tr>
+  </table>
+  <p class="small">Run on oilgas.com on 21 December 2026, with a temporary test candidate (deleted afterwards) and made-up CVs: tests 1, 2, 3, 5 and 10; test 6 after saving everything as offered ("Nothing new found"); test 7 up to the preview, without saving; test 12 with a full made-up scanned page (2.8 seconds from upload to preview). By script: a second save adds nothing twice, and a scanned PDF gives no text without Tesseract (test 11). Test 16 passed. Camera scan: the browser code was run in Edge with a test camera showing a made-up CV page (4K and 1080p) and with a photo; OCR read all three PDFs with the same details as the digital CV. Not run yet: tests 4, 8, 9, 13, 14 and 15, and tests 17 to 20 through the portal with a real camera or phone.</p>
+</section>
+
+<!-- ============================== 7 ============================== -->
+<section class="chapter">
+  <h2><span class="num">7</span>Problems and fixes</h2>
+  <table>
+    <tr><th style="width:38%">You see</th><th>Why, and what to do</th></tr>
+    <tr><td>No preview after the upload, and no <span class="ui">Fill my profile from this CV</span> button</td><td>Most often: the portal page was opened before the update, so the browser still runs the old portal. Reload it (Ctrl+F5), then use <span class="ui">Fill my profile from this CV</span> for a CV uploaded before. Otherwise: CV autofill is off, the site was not migrated yet, or the portal was not rebuilt (chapter 3).</td></tr>
+    <tr><td><i>Filling the profile from the CV is switched off.</i></td><td>The page was opened before the setting was unticked. Reload it.</td></tr>
+    <tr><td><i>We could not read the text in this CV</i></td><td>A scanned or photographed PDF and no Tesseract (chapter 4). Also possible: a PDF whose text was turned into shapes by a design program, or a protected PDF. Upload a PDF or Word file saved from the CV document, or fill in the profile by hand.</td></tr>
+    <tr><td><i>Nothing new found</i></td><td>The profile already has everything the rules found. If the CV clearly has more, its layout was not understood, or it is a scan with only a little text in it (50 to 99 characters) on a server without Tesseract: fill it in by hand.</td></tr>
+    <tr><td>The upload takes long</td><td>A scanned CV is being read with OCR (up to 4 pages, at most 90 seconds).</td></tr>
+    <tr><td>Jobs or education mixed up or half filled</td><td>The CV's layout (two columns, tables, dates far from the job). Correct the rows in the preview, or untick and type them on the profile page.</td></tr>
+    <tr><td><i>Work experience, row 1: fill in Company.</i> (or <i>Education, row 1: fill in Qualification.</i>)</td><td>A row has no company or qualification. Fill it in, or remove the row with the bin icon.</td></tr>
+    <tr><td><i>Check the date of birth: you must be at least 16.</i></td><td>Correct the date or untick it.</td></tr>
+    <tr><td><i>Enter a valid phone number (digits, spaces, + and - only).</i> or <i>... must be a web address starting with https:// or http://</i></td><td>The profile's own checks. Correct the value in the preview, or untick it.</td></tr>
+    <tr><td><i>Work experience row 3: the end date is before the start date.</i></td><td>The profile counts all rows, including the ones it already had. Correct the dates in the preview.</td></tr>
+    <tr><td><i>You hit the rate limit because of too many requests. Please try after sometime.</i></td><td>30 readings per network address within 60 minutes, counted from the first one. Every opening of the preview counts, including the one after each upload, and everyone behind the same office connection shares them. Wait, then try again.</td></tr>
+    <tr><td>No <span class="ui">Scan with camera</span> button</td><td>Tesseract is not installed on the server (chapter 4), or the page was opened before the update: reload it.</td></tr>
+    <tr><td><i>The camera cannot be opened from this page...</i></td><td>The portal runs on a plain <code>http://</code> address. Use <span class="ui">Add photos</span>, or serve the site over https.</td></tr>
+    <tr><td><i>The camera was not allowed...</i></td><td>The camera was blocked for this site. Allow it in the browser's site settings (the icon left of the address), then open the window again.</td></tr>
+    <tr><td><i>The scan is larger than 5 MB. Remove a page and try again.</i></td><td>The pages do not fit the upload size even at lower quality. Remove a page, or raise <b>Maximum Upload Size (MB)</b> in Candidate Portal Settings.</td></tr>
+    <tr><td>A scanned page reads badly</td><td>Shadow, glare, a tilted or small page. Take it again: flat, in good light, camera straight above, page filling the picture.</td></tr>
+  </table>
+
+
+  <h3>Where to look</h3>
+  <ul>
+    <li>Desk: <span class="ui">Error Log</span>, title <i>Careers: CV text extraction failed</i> (a damaged or protected PDF or Word file) or <i>Careers: CV OCR failed</i> (OCR stopped with an error; the text read without OCR is kept). A CV file that is missing gives no text and no log.</li>
+    <li>Desk: the candidate's <span class="ui">Candidate Profile</span>, tab <span class="ui">CV &amp; ID</span>, field <b>CV Text</b>: what the app could read from the CV. Empty means the CV gave no text.</li>
+    <li>Server errors: in development, the terminal running <code>bench start</code>; on a production bench, <code>~/oerp-v16-bench/logs/web.error.log</code>.</li>
+  </ul>
+</section>
+
+<!-- ============================== 8 ============================== -->
+<section class="chapter">
+  <h2><span class="num">8</span>Switch it off</h2>
+  <table>
+    <tr><th style="width:38%">To</th><th>Do</th></tr>
+    <tr><td>Stop the preview for everyone</td><td>Candidate Portal Settings: untick <span class="ui">Fill the Profile from the Uploaded CV</span>, save.</td></tr>
+    <tr><td>Stop the camera scan</td><td>There is no switch of its own: it is offered while Tesseract is installed. Removing Tesseract (next row) also removes the button.</td></tr>
+    <tr><td>Stop OCR</td><td><code>sudo apt remove tesseract-ocr</code>. Scanned CVs uploaded after that give no text again, for the preview and for the ATS score. CV text already read stays on the profiles.</td></tr>
+  </table>
+  <p>Switching CV autofill off changes nothing that candidates already saved. Uploads, the CV text and the ATS score work as before. OCR does not depend on the setting: while Tesseract is installed, scanned CVs are still read for the ATS score.</p>
+  <p>Pages that are already open keep the button until they are reloaded. Using it there, or saving a preview that was already open, shows <i>Filling the profile from the CV is switched off.</i> and saves nothing.</p>
+</section>
+
+<script>
+// A screenshot not added yet: hide its figure instead of showing a broken image.
+document.querySelectorAll('figure.shot img').forEach(function (img) {
+  function hide() { img.closest('figure').style.display = 'none'; }
+  if (img.complete && !img.naturalWidth) hide(); else img.addEventListener('error', hide);
+});
+</script>
+</body>
+</html>

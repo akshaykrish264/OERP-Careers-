@@ -65,7 +65,8 @@ export function Dialog({
 	children: ReactNode
 	footer: ReactNode
 	onClose: () => void
-	wide?: boolean
+	/** true: max-w-2xl; 'xl': max-w-4xl (forms with repeating rows) */
+	wide?: boolean | 'xl'
 }) {
 	const panel = useRef<HTMLDivElement>(null)
 	const close = useRef(onClose)
@@ -94,7 +95,7 @@ export function Dialog({
 			<div
 				ref={panel}
 				tabIndex={-1}
-				className={`relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl bg-white shadow-pop outline-none sm:rounded-2xl ${wide ? 'max-w-2xl' : 'max-w-lg'}`}
+				className={`relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl bg-white shadow-pop outline-none sm:rounded-2xl ${wide === 'xl' ? 'max-w-4xl' : wide ? 'max-w-2xl' : 'max-w-lg'}`}
 			>
 				<div className="flex items-center justify-between border-b border-line-soft px-5 py-4">
 					<h2 className="text-base font-semibold">{title}</h2>

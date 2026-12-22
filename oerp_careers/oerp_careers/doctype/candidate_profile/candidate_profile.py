@@ -79,4 +79,4 @@ class CandidateProfile(Document):
 	def update_resume_text(self):
 		from oerp_careers.ats import extract_text
 
-		self.resume_text = extract_text(self.resume) if self.resume else None
+		self.resume_text = extract_text(self.resume, ocr=True) if self.resume else None

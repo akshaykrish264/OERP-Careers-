@@ -27,6 +27,16 @@
   "column_break_offer",
   "auto_create_employee",
   "onboarding_documents",
+  "cv_section",
+  "cv_autofill_enabled",
+  "jd_section",
+  "jd_assist_enabled",
+  "jd_ai_url",
+  "jd_ai_model",
+  "jd_ai_timeout",
+  "jd_test_connection",
+  "column_break_jd",
+  "jd_company_intro",
   "defaults_applied"
  ],
  "fields": [
@@ -160,6 +170,71 @@
    "options": "Candidate Onboarding Document"
   },
   {
+   "description": "After a candidate uploads a CV, the portal reads it and shows the details it found (name, phone, links, location, skills, work history, education) for the candidate to check and edit before they are saved to the profile. Rules only, no AI: nothing is sent outside. Scanned PDF CVs are read with Tesseract OCR when it is installed on the server (apt install tesseract-ocr).",
+   "fieldname": "cv_section",
+   "fieldtype": "Section Break",
+   "label": "CV Autofill"
+  },
+  {
+   "default": "1",
+   "fieldname": "cv_autofill_enabled",
+   "fieldtype": "Check",
+   "label": "Fill the Profile from the Uploaded CV"
+  },
+  {
+   "description": "Adds a Generate Job Details button to Job Opening: it drafts the description, skills and experience from the job title and a few points. The draft comes from a free AI model on your own server (Ollama); nothing is sent outside. HR reviews the draft before it is added.",
+   "fieldname": "jd_section",
+   "fieldtype": "Section Break",
+   "label": "Job Description Assistant"
+  },
+  {
+   "default": "0",
+   "fieldname": "jd_assist_enabled",
+   "fieldtype": "Check",
+   "label": "Enable the Job Description Assistant"
+  },
+  {
+   "default": "http://localhost:11434",
+   "depends_on": "jd_assist_enabled",
+   "description": "Where Ollama runs. On the same server: http://localhost:11434",
+   "fieldname": "jd_ai_url",
+   "fieldtype": "Data",
+   "label": "AI Server (Ollama) URL"
+  },
+  {
+   "default": "qwen3:4b",
+   "depends_on": "jd_assist_enabled",
+   "description": "Download it on the AI server once, for example: ollama pull qwen3:4b",
+   "fieldname": "jd_ai_model",
+   "fieldtype": "Data",
+   "label": "AI Model"
+  },
+  {
+   "default": "300",
+   "depends_on": "jd_assist_enabled",
+   "description": "Without a graphics card a draft can take a few minutes.",
+   "fieldname": "jd_ai_timeout",
+   "fieldtype": "Int",
+   "label": "Time Limit (Seconds)"
+  },
+  {
+   "depends_on": "jd_assist_enabled",
+   "fieldname": "jd_test_connection",
+   "fieldtype": "Button",
+   "label": "Test Connection"
+  },
+  {
+   "fieldname": "column_break_jd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "jd_assist_enabled",
+   "description": "Optional. Added word for word at the top of every drafted description; the AI does not write it.",
+   "fieldname": "jd_company_intro",
+   "fieldtype": "Small Text",
+   "label": "About the Company (Top of Every Draft)"
+  },
+  {
    "default": "0",
    "fieldname": "defaults_applied",
    "fieldtype": "Check",
@@ -170,7 +245,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-10 19:00:00.000000",
+ "modified": "2026-12-21 11:40:30.637698",
  "modified_by": "Administrator",
  "module": "OERP Careers",
  "name": "Candidate Portal Settings",

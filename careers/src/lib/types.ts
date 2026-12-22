@@ -260,6 +260,18 @@ export interface Profile {
 	[key: string]: unknown
 }
 
+/** What oerp_careers.api.parse_cv read from the CV (only what it found). */
+export interface CvDraft {
+	readable: boolean
+	/** Unreadable CV: whether the server can OCR scanned PDFs (Tesseract) */
+	ocr?: boolean
+	personal?: Record<string, string>
+	professional?: Record<string, string>
+	skills?: { skill: string }[]
+	experience?: Partial<ExperienceRow>[]
+	education?: Partial<EducationRow>[]
+}
+
 export interface FormOptions {
 	genders: string[]
 	countries: string[]

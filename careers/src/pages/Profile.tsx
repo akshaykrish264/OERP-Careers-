@@ -1,75 +1,17 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Briefcase, Camera, FileText, FolderLock, GraduationCap, IdCard, Link2, Mail, MapPin, Phone, UserRound } from 'lucide-react'
+import { Briefcase, Camera, FileText, FolderLock, GraduationCap, IdCard, Link2, Mail, MapPin, Phone, ScanText, UserRound } from 'lucide-react'
 import { call, errorMessage, uploadFile, useApi, useRefreshAll } from '@/lib/api'
 import type { FormOptions, Profile as ProfileData } from '@/lib/types'
-import { formatDate, formatMoney, monthYear, relativeDay, todayIso, years } from '@/lib/format'
+import { boot } from '@/lib/boot'
+import { formatDate, formatMoney, monthYear, relativeDay, years } from '@/lib/format'
+import { EDUCATION, EXPERIENCE, ID, PERSONAL, PROFESSIONAL, SKILL, sixteenYearsAgo } from '@/lib/profileFields'
 import { Avatar, Card, CardHeader, EmptyState, ErrorState, KeyValues, Notice, PageHeader, PageSkeleton, StatusPill, Tabs } from '@/components/ui'
 import { FileLink, FileSize, ProfileCompletionCard, UploadButton } from '@/components/profile'
 import { FieldGrid, fromValues, missingRequired, RowsEditor, SectionCard, toValues, type FieldSpec, type Values } from '@/components/forms'
+import { CvPreview } from '@/components/CvPreview'
+import { CvScan } from '@/components/CvScan'
 import { useToast } from '@/components/feedback'
-
-const sixteenYearsAgo = () => {
-	const [y, m, d] = todayIso().split('-')
-	return `${Number(y) - 16}-${m}-${d}`
-}
-
-const PERSONAL: FieldSpec[] = [
-	{ key: 'first_name', label: 'First name', required: true },
-	{ key: 'last_name', label: 'Last name' },
-	{ key: 'phone', label: 'Mobile number', type: 'tel', required: true, placeholder: '+91 98765 43210' },
-	{ key: 'gender', label: 'Gender', type: 'select', options: 'genders', required: true },
-	{ key: 'date_of_birth', label: 'Date of birth', type: 'date', required: true },
-	{ key: 'nationality', label: 'Nationality', type: 'select', options: 'countries' },
-	{ key: 'current_city', label: 'Current city', required: true },
-	{ key: 'current_country', label: 'Current country', type: 'select', options: 'countries', required: true },
-	{ key: 'address', label: 'Current address', type: 'textarea', wide: true },
-	{ key: 'linkedin', label: 'LinkedIn profile', type: 'url', placeholder: 'https://www.linkedin.com/in/...' },
-	{ key: 'portfolio', label: 'Portfolio or website', type: 'url', placeholder: 'https://' },
-]
-
-const PROFESSIONAL: FieldSpec[] = [
-	{ key: 'headline', label: 'Headline', wide: true, placeholder: 'e.g. Process Engineer with 6 years in refinery operations' },
-	{ key: 'is_fresher', label: 'Fresher', type: 'check', placeholder: 'I am a fresher (no work experience yet)', wide: true },
-	{ key: 'current_employer', label: 'Current employer', disabledWhen: 'is_fresher' },
-	{ key: 'total_experience', label: 'Total experience (years)', type: 'number', min: 0, max: 60, step: '0.5', hint: 'Leave empty to calculate from your work history.', disabledWhen: 'is_fresher' },
-	{ key: 'notice_period_days', label: 'Notice period (days)', type: 'number', min: 0, max: 365 },
-	{ key: 'salary_currency', label: 'Salary currency', type: 'select', options: 'currencies' },
-	{ key: 'current_salary', label: 'Current salary (per year)', type: 'number', min: 0, step: 'any', disabledWhen: 'is_fresher' },
-	{ key: 'expected_salary', label: 'Expected salary (per year)', type: 'number', min: 0, step: 'any' },
-	{ key: 'summary', label: 'About me', type: 'textarea', wide: true, placeholder: 'A short summary of your experience and strengths' },
-]
-
-const ID: FieldSpec[] = [
-	{ key: 'id_type', label: 'ID type', type: 'select', options: 'id_types', required: true },
-	{ key: 'id_number', label: 'ID number', required: true },
-	{ key: 'id_expiry', label: 'Expiry date', type: 'date', hint: 'If your ID has one (passport, licence).' },
-]
-
-const SKILL: FieldSpec[] = [
-	{ key: 'skill', label: 'Skill', type: 'skill', required: true, placeholder: 'e.g. Python, HAZOP, SAP MM' },
-	{ key: 'level', label: 'Level', type: 'select', options: 'skill_levels' },
-	{ key: 'years', label: 'Years', type: 'number', min: 0, max: 60, step: '0.5' },
-]
-
-const EXPERIENCE: FieldSpec[] = [
-	{ key: 'company', label: 'Company', required: true },
-	{ key: 'designation', label: 'Job title' },
-	{ key: 'from_date', label: 'From', type: 'date' },
-	{ key: 'to_date', label: 'To', type: 'date', disabledWhen: 'currently_working' },
-	{ key: 'currently_working', label: 'Current job', type: 'check', placeholder: 'I currently work here' },
-	{ key: 'location', label: 'Location' },
-	{ key: 'description', label: 'What you did', type: 'textarea', wide: true },
-]
-
-const EDUCATION: FieldSpec[] = [
-	{ key: 'qualification', label: 'Qualification', required: true, placeholder: 'e.g. B.Tech Chemical Engineering' },
-	{ key: 'level', label: 'Level', type: 'select', options: 'education_levels' },
-	{ key: 'institution', label: 'Institution' },
-	{ key: 'specialisation', label: 'Specialisation' },
-	{ key: 'year_of_passing', label: 'Year of passing', type: 'number', min: 1950, max: 2100 },
-	{ key: 'score', label: 'Score / grade', placeholder: 'e.g. 8.2 CGPA or 76%' },
-]
 
 const TABLE_SPECS: Record<string, FieldSpec[]> = { skills: SKILL, experience: EXPERIENCE, education: EDUCATION }
 const SECTION_SPECS: Record<string, FieldSpec[]> = { personal: PERSONAL, professional: PROFESSIONAL, id: ID }
@@ -87,6 +29,10 @@ export default function Profile() {
 	const [editing, setEditing] = useState<string | null>(null)
 	const [values, setValues] = useState<Values>({})
 	const [rows, setRows] = useState<Values[]>([])
+	// CV preview: 0 = closed; a new number opens a fresh preview (new CV, new reading)
+	const [cvPreview, setCvPreview] = useState(0)
+	// camera scan of a printed CV (shown when the server has OCR)
+	const [cvScan, setCvScan] = useState(false)
 
 	const startEdit = (section: string, current: ProfileData) => {
 		if (TABLE_SPECS[section]) {
@@ -140,11 +86,17 @@ export default function Profile() {
 		toast('success', 'Profile saved.')
 	}
 
+	const saveUpload = async (kind: 'resume' | 'id_proof' | 'photo', file: File, success: string) => {
+		const updated = await uploadFile<ProfileData>(file, { kind })
+		await applyUpdate(updated)
+		toast('success', success)
+	}
+
 	const upload = (kind: 'resume' | 'id_proof' | 'photo', success: string) => async (file: File) => {
 		try {
-			const updated = await uploadFile<ProfileData>(file, { kind })
-			await applyUpdate(updated)
-			toast('success', success)
+			await saveUpload(kind, file, success)
+			// read the new CV and show what it says, to check before it goes into the profile
+			if (kind === 'resume' && boot.cv_autofill) setCvPreview((n) => n + 1)
 		} catch (err) {
 			toast('error', errorMessage(err))
 		}
@@ -384,8 +336,24 @@ export default function Profile() {
 								) : (
 									<Notice tone="amber">Upload your CV. You cannot apply without one.</Notice>
 								)}
-								<UploadButton accept={['pdf', 'docx']} label={profile.resume ? 'Replace CV' : 'Upload CV'} className="btn btn-primary self-start" onPick={upload('resume', 'CV uploaded.')} onError={(m) => toast('error', m)} />
-								<p className="text-xs text-muted">Applications you already sent keep the CV you used then.</p>
+								<div className="flex flex-wrap gap-2">
+									<UploadButton accept={['pdf', 'docx']} label={profile.resume ? 'Replace CV' : 'Upload CV'} className="btn btn-primary" onPick={upload('resume', 'CV uploaded.')} onError={(m) => toast('error', m)} />
+									{!!boot.cv_scan && (
+										<button type="button" className="btn btn-default" onClick={() => setCvScan(true)}>
+											<Camera className="h-4 w-4" /> Scan with camera
+										</button>
+									)}
+									{profile.resume && !!boot.cv_autofill && (
+										<button type="button" className="btn btn-default" onClick={() => setCvPreview((n) => n + 1)}>
+											<ScanText className="h-4 w-4" /> Fill my profile from this CV
+										</button>
+									)}
+								</div>
+								<p className="text-xs text-muted">
+									{boot.cv_scan ? 'Only on paper? Scan it with the camera of your phone or computer. ' : ''}
+									{boot.cv_autofill ? 'After an upload, the details in your CV are shown for you to check before they are added to your profile. ' : ''}
+									Applications you already sent keep the CV you used then.
+								</p>
 							</div>
 						</Card>
 
@@ -461,6 +429,34 @@ export default function Profile() {
 					</Card>
 				)}
 			</div>
+
+			{cvScan && (
+				<CvScan
+					replacing={!!profile.resume}
+					onClose={() => setCvScan(false)}
+					onUpload={async (file) => {
+						await saveUpload('resume', file, 'CV uploaded.')
+						// close the scan and open the preview in one render
+						setCvScan(false)
+						if (boot.cv_autofill) setCvPreview((n) => n + 1)
+					}}
+				/>
+			)}
+
+			{cvPreview > 0 && (
+				<CvPreview
+					key={cvPreview}
+					profile={profile}
+					options={options}
+					onClose={() => setCvPreview(0)}
+					onSaved={async (updated) => {
+						await applyUpdate(updated)
+						setEditing(null)
+						setCvPreview(0)
+						toast('success', 'Your profile was updated from your CV.')
+					}}
+				/>
+			)}
 		</>
 	)
 }

@@ -19,7 +19,12 @@ person to review, it never rejects anyone by itself.
 
 import html
 import io
+import os
 import re
+import shutil
+import subprocess
+import tempfile
+import time
 import zipfile
 
 import frappe
@@ -31,12 +36,63 @@ from oerp_careers.utils import PROFILE, experience_years, settings
 MAX_TEXT = 200_000
 STOP_WORDS = {"senior", "junior", "lead", "head", "chief", "assistant", "associate", "trainee", "and", "the", "for", "with"}
 
+# OCR (scanned PDFs): Tesseract, a system program (apt install tesseract-ocr).
+# A PDF that gives less text than OCR_MIN_TEXT is taken to be a scan.
+OCR_MIN_TEXT = 100
+OCR_MAX_PAGES = 4
+OCR_DPI = 300
+OCR_PAGE_TIMEOUT = 40
+OCR_TOTAL_SECONDS = 90
+
 
 # ------------------------------------------------------------------ CV text
 
 
-def extract_text(file_url):
-	"""Plain text of a PDF / DOCX / TXT file stored in Frappe ("" when unreadable)."""
+def ocr_available():
+	return bool(shutil.which("tesseract"))
+
+
+def ocr_pdf(content, max_pages=OCR_MAX_PAGES):
+	"""Text of a scanned PDF read with Tesseract ("" when it is not installed).
+	Pages are drawn as images with pypdfium2; at most max_pages, and no new page
+	is read after OCR_TOTAL_SECONDS (a page is cut off there), so an upload never
+	waits too long."""
+	exe = shutil.which("tesseract")
+	if not exe:
+		return ""
+	import pypdfium2 as pdfium
+
+	started, texts = time.monotonic(), []
+	pdf = pdfium.PdfDocument(content)
+	try:
+		with tempfile.TemporaryDirectory(prefix="careers-ocr-") as folder:
+			for index in range(min(len(pdf), max_pages)):
+				if OCR_TOTAL_SECONDS - (time.monotonic() - started) < 5:
+					break
+				path = os.path.join(folder, f"page-{index}.png")
+				pdf[index].render(scale=OCR_DPI / 72, grayscale=True).to_pil().save(path)
+				# a page never runs past the total budget: the upload stays well under
+				# the web server's request timeout (bench default: 120 s)
+				left = OCR_TOTAL_SECONDS - (time.monotonic() - started)
+				try:
+					result = subprocess.run(
+						[exe, path, "stdout", "-l", "eng"],
+						capture_output=True,
+						timeout=max(1, min(OCR_PAGE_TIMEOUT, left)),
+						check=False,
+					)
+				except subprocess.TimeoutExpired:
+					break  # keep the pages already read
+				texts.append(result.stdout.decode("utf8", "ignore"))
+	finally:
+		pdf.close()
+	return "\n".join(texts)
+
+
+def extract_text(file_url, ocr=False):
+	"""Plain text of a PDF / DOCX / TXT file stored in Frappe ("" when unreadable).
+	ocr: read a scanned PDF (no text layer) with Tesseract, when installed. Only
+	the profile's CV asks for it: its text is stored, so OCR runs once per CV."""
 	if not file_url:
 		return ""
 	name = frappe.db.get_value("File", {"file_url": file_url}, "name")
@@ -55,6 +111,11 @@ def extract_text(file_url):
 			from pdfminer.high_level import extract_text as pdf_text
 
 			text = pdf_text(io.BytesIO(content), maxpages=15)
+			if ocr and len((text or "").strip()) < OCR_MIN_TEXT:
+				try:
+					text = ocr_pdf(content) or text
+				except Exception:  # keep what pdfminer read
+					frappe.log_error(title="Careers: CV OCR failed", message=frappe.get_traceback())
 		elif ext == "docx" and content[:2] == b"PK":
 			with zipfile.ZipFile(io.BytesIO(content)) as archive:
 				xml = archive.read("word/document.xml").decode("utf8", "ignore")

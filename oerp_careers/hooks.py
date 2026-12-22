@@ -75,9 +75,15 @@ doctype_js = {
 # offer_letter_context(doc) in the "Candidate Offer Letter" print format
 jinja = {"methods": ["oerp_careers.offer.offer_letter_context"]}
 
+# Stops the install when a custom field of this app would replace one the
+# site already has (also: bench --site <site> execute oerp_careers.preflight.run)
+before_install = "oerp_careers.preflight.before_install"
+
 # Candidate role, portal settings defaults, e-mail notifications (created
-# once, HR may edit them afterwards).
-after_install = "oerp_careers.install.after_install"
+# once, HR may edit them afterwards). after_sync, not after_install: on
+# install Frappe imports the custom fields (fixtures) after after_install,
+# and four notifications need those fields.
+after_sync = "oerp_careers.install.after_sync"
 after_migrate = "oerp_careers.install.after_migrate"
 
 # Custom fields on Job Opening, Job Applicant, Interview and Job Offer,
