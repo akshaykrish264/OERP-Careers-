@@ -174,7 +174,7 @@ export function CvPreview({
 										<div key={spec.key} className={`flex items-start gap-2.5 ${spec.wide || spec.type === 'textarea' ? 'sm:col-span-2' : ''}`}>
 											<input
 												type="checkbox"
-												className="mt-1 h-4 w-4 shrink-0 accent-[#2563eb]"
+												className="mt-1 h-4 w-4 shrink-0 accent-brand"
 												checked={pick.use}
 												aria-label={`Use ${spec.label} from the CV`}
 												onChange={(e) => setField(spec.key, { use: e.target.checked })}
@@ -255,7 +255,7 @@ function RowsSection({
 	return (
 		<Section title={title} note={have ? `Your profile already has ${have}. These are added to them; nothing is replaced.` : undefined}>
 			<label className="mb-3 flex items-center gap-2.5 text-sm font-medium text-ink-2">
-				<input type="checkbox" className="h-4 w-4 accent-[#2563eb]" checked={checked} onChange={(e) => onCheck(e.target.checked)} />
+				<input type="checkbox" className="h-4 w-4 accent-brand" checked={checked} onChange={(e) => onCheck(e.target.checked)} />
 				{label}
 			</label>
 			{checked && children}

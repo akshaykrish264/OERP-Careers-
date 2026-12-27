@@ -309,6 +309,38 @@ def _company():
 # ---------------------------------------------------------------- session
 
 
+SOCIAL_LINKS = (
+	("linkedin_url", "LinkedIn"),
+	("facebook_url", "Facebook"),
+	("instagram_url", "Instagram"),
+	("x_url", "X"),
+	("youtube_url", "YouTube"),
+)
+
+
+def _web_link(url):
+	"""A footer link as entered in the settings, only if it is a web address."""
+	url = (url or "").strip()
+	return url if url.lower().startswith(("http://", "https://")) else None
+
+
+def _footer(s):
+	"""Portal footer from Candidate Portal Settings (Portal Footer); empty parts are left out."""
+	return {
+		"text": (s.footer_text or "").strip().replace("{year}", str(getdate().year)) or None,
+		"address": (s.footer_address or "").strip() or None,
+		"email": (s.footer_email or "").strip() or None,
+		"phone": (s.footer_phone or "").strip() or None,
+		"website": _web_link(s.footer_website),
+		"privacy_url": _web_link(s.privacy_policy_url),
+		"social": [
+			{"label": label, "url": url}
+			for fieldname, label in SOCIAL_LINKS
+			if (url := _web_link(s.get(fieldname)))
+		],
+	}
+
+
 def session_payload():
 	"""Boot data for www/careers.py."""
 	user = frappe.session.user
@@ -345,6 +377,10 @@ def session_payload():
 		"now": str(now_datetime()),
 		"system_timezone": get_system_timezone(),
 		"logo": brand_logo(),
+		"logo_height": cint(s.logo_height) or 36,
+		"brand_color": s.brand_color or None,
+		"banner_image": s.banner_image or None,
+		"footer": _footer(s),
 		"favicon": brand_favicon(),
 		"app_title": f"{portal_title} | {company_name}" if company_name else portal_title,
 		"is_system_user": not guest and frappe.get_cached_value("User", user, "user_type") == "System User",

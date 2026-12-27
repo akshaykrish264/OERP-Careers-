@@ -12,12 +12,31 @@
   "allow_registration",
   "max_file_size_mb",
   "registration_note",
+  "branding_section",
+  "logo_height",
+  "brand_color",
+  "column_break_branding",
+  "banner_image",
+  "footer_section",
+  "footer_text",
+  "footer_address",
+  "footer_email",
+  "footer_phone",
+  "footer_website",
+  "privacy_policy_url",
+  "column_break_footer",
+  "linkedin_url",
+  "facebook_url",
+  "instagram_url",
+  "x_url",
+  "youtube_url",
   "ats_section",
   "default_shortlist_limit",
   "default_min_ats_score",
   "column_break_ats",
   "skills_weight",
   "experience_weight",
+  "education_weight",
   "profile_weight",
   "offer_section",
   "offer_print_format",
@@ -85,7 +104,112 @@
    "label": "Note on the Register Page"
   },
   {
-   "description": "Score = skills found in the CV / profile + experience against the opening's minimum + profile quality, weighted below. Rule-based keyword matching (no AI).",
+   "description": "How the candidate portal looks. Changes show the next time a page is opened or refreshed.",
+   "fieldname": "branding_section",
+   "fieldtype": "Section Break",
+   "label": "Portal Branding"
+  },
+  {
+   "default": "36",
+   "description": "24 to 96 (empty: 36). The width follows the logo's shape. On phones the logo is at most 40 px high.",
+   "fieldname": "logo_height",
+   "fieldtype": "Int",
+   "label": "Logo Height (px)"
+  },
+  {
+   "description": "Buttons, links, active menu items and highlights. Empty: blue (#2563eb). If the colour is too light for white text, button text turns dark automatically.",
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Colour"
+  },
+  {
+   "fieldname": "column_break_branding",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Optional. Shown behind the heading of the public Job Openings page and beside the sign in and register forms, with a dark shade so the white text stays readable. Use a wide photo, about 1600 x 600 px. Upload it as a public file (untick Private).",
+   "fieldname": "banner_image",
+   "fieldtype": "Attach Image",
+   "label": "Banner Image"
+  },
+  {
+   "description": "Shown at the bottom of every portal page. Empty fields are hidden.",
+   "fieldname": "footer_section",
+   "fieldtype": "Section Break",
+   "label": "Portal Footer"
+  },
+  {
+   "description": "For example: \u00a9 {year} Your Company. All rights reserved. {year} becomes the current year. Empty: the company name and portal title.",
+   "fieldname": "footer_text",
+   "fieldtype": "Small Text",
+   "label": "Footer Text"
+  },
+  {
+   "fieldname": "footer_address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "footer_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "footer_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone",
+   "options": "Phone"
+  },
+  {
+   "description": "Full link, starting with https://",
+   "fieldname": "footer_website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "options": "URL"
+  },
+  {
+   "fieldname": "privacy_policy_url",
+   "fieldtype": "Data",
+   "label": "Privacy Policy Link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_footer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "linkedin_url",
+   "fieldtype": "Data",
+   "label": "LinkedIn",
+   "options": "URL"
+  },
+  {
+   "fieldname": "facebook_url",
+   "fieldtype": "Data",
+   "label": "Facebook",
+   "options": "URL"
+  },
+  {
+   "fieldname": "instagram_url",
+   "fieldtype": "Data",
+   "label": "Instagram",
+   "options": "URL"
+  },
+  {
+   "fieldname": "x_url",
+   "fieldtype": "Data",
+   "label": "X (Twitter)",
+   "options": "URL"
+  },
+  {
+   "fieldname": "youtube_url",
+   "fieldtype": "Data",
+   "label": "YouTube",
+   "options": "URL"
+  },
+  {
+   "description": "Score of each application against its job opening, from four parts weighted below: skills (Must Have counts double, the candidate's skill level counts), experience (total years against the opening's minimum or experience level, and years in related jobs), education (the qualification and field the job description asks for) and how complete the CV and profile are. Salary, location and notice period are shown to HR but not scored. Rule-based keyword matching (no AI).",
    "fieldname": "ats_section",
    "fieldtype": "Section Break",
    "label": "ATS Shortlisting"
@@ -107,22 +231,29 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "60",
+   "default": "45",
    "fieldname": "skills_weight",
    "fieldtype": "Int",
    "label": "Weight: Skills"
   },
   {
-   "default": "25",
+   "default": "30",
    "fieldname": "experience_weight",
    "fieldtype": "Int",
    "label": "Weight: Experience"
   },
   {
+   "default": "10",
+   "fieldname": "education_weight",
+   "fieldtype": "Int",
+   "label": "Weight: Education"
+  },
+  {
    "default": "15",
+   "description": "The CV can be read and has contact details, dated work history, education and skills; the profile has a summary and every job described.",
    "fieldname": "profile_weight",
    "fieldtype": "Int",
-   "label": "Weight: Profile Quality"
+   "label": "Weight: CV and Profile Completeness"
   },
   {
    "fieldname": "offer_section",
@@ -245,7 +376,8 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-21 11:40:30.637698",
+ "make_attachments_public": 1,
+ "modified": "2026-12-27 15:05:00.000000",
  "modified_by": "Administrator",
  "module": "OERP Careers",
  "name": "Candidate Portal Settings",

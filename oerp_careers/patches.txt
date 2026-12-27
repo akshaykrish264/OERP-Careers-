@@ -5,3 +5,4 @@
 # Patches added in this folder will be executed after creating or updating DocTypes.
 oerp_careers.patches.portal_only_candidate_emails
 oerp_careers.patches.enable_cv_autofill
+oerp_careers.patches.ats_score_v2

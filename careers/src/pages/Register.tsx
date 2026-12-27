@@ -92,7 +92,7 @@ export default function Register() {
 					</Field>
 				</div>
 				<label className="flex items-start gap-2.5 text-[13px] text-ink-2">
-					<input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2563eb]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+					<input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
 					<span>
 						I agree that {boot.company_name || 'the company'} may store my profile, CV and documents to process my job applications.
 					</span>

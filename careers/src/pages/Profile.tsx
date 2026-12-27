@@ -128,7 +128,7 @@ export default function Profile() {
 									label="Change photo"
 									iconOnly
 									icon={<Camera className="h-4 w-4" />}
-									className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-brand text-white hover:bg-brand-dark"
+									className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-brand text-on-brand hover:bg-brand-dark"
 									onPick={upload('photo', 'Photo updated.')}
 									onError={(m) => toast('error', m)}
 								/>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ollama Setup: Installation Guide for the Job Description Assistant</title>
+<style>
+@page {
+  size: A4;
+  margin: 15mm 15mm 17mm 15mm;
+  @bottom-left { content: "OERP Careers  |  Ollama setup: installation guide  |  Version 1.0 draft"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #7b8794; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #7b8794; }
+}
+@page :first {
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.5; color: #1f2933; }
+@media screen { body { max-width: 190mm; margin: 0 auto; padding: 10mm 0 20mm; } section.chapter { margin-top: 14mm; } }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+h1, h2, h3, h4 { color: #102a43; line-height: 1.25; }
+section.chapter { break-before: page; }
+h2 { font-size: 18pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #d9e2ec; }
+h2 .num { color: #1d5fbf; margin-right: 2.5mm; }
+h3 { font-size: 12.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+h3 + p, h3 + ol, h3 + ul, h3 + table { break-before: avoid; }
+p { margin: 0 0 2.5mm; }
+ul { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+.lead { font-size: 11pt; color: #334e68; margin-bottom: 4mm; }
+figure { margin: 3mm 0 5mm; break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 8.5pt; color: #627d98; margin-top: 1.5mm; text-align: left; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.2mm; border-bottom: 1px solid #e4e7eb; }
+th { background: #f0f4f8; font-weight: 600; color: #243b53; }
+tr { break-inside: avoid; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 2mm 0 4mm; }
+.steps > li { counter-increment: step; position: relative; padding: 0.4mm 0 2.2mm 9.5mm; break-inside: avoid; margin: 0; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.6mm; width: 6.2mm; height: 6.2mm; border-radius: 50%; background: #334e68; color: #fff; font-weight: 700; font-size: 8.5pt; text-align: center; line-height: 6.2mm; }
+.ui { font-weight: 600; background: #f0f4f8; border: 1px solid #d9e2ec; border-radius: 1mm; padding: 0 1.2mm; white-space: nowrap; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f0f4f8; border-radius: 1mm; padding: 0 1mm; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f0f4f8; border: 1px solid #d9e2ec; border-radius: 1.5mm; padding: 2mm 3mm; margin: 1mm 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+.callout { border-radius: 2mm; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; font-size: 9.6pt; }
+.callout p:last-child, .callout ul:last-child, .callout pre:last-child { margin-bottom: 0; }
+.callout .t { display: block; font-weight: 700; margin-bottom: 1mm; }
+.callout.tip { background: #e8f0fc; border-left: 4px solid #1d5fbf; }
+.callout.warn { background: #fdf3e1; border-left: 4px solid #975a16; }
+.callout.ok { background: #e6f4f2; border-left: 4px solid #0f766e; }
+.small { font-size: 8.8pt; color: #52606d; }
+.keep { break-inside: avoid; }
+.path { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; word-break: break-all; }
+
+/* cover */
+.cover { height: 262mm; display: flex; flex-direction: column; }
+.cover .band { background: #102a43; color: #fff; border-radius: 3mm; padding: 16mm 14mm 13mm; }
+.cover .kicker { font-size: 10pt; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb3c8; margin-bottom: 5mm; }
+.cover h1 { color: #fff; font-size: 28pt; margin: 0 0 5mm; line-height: 1.12; }
+.cover .sub { font-size: 12.5pt; color: #d9e2ec; margin: 0; max-width: 155mm; }
+.cover .strip { margin: 9mm 0 7mm; }
+.cover h3 { margin-top: 0; }
+.cover .meta { margin-top: auto; font-size: 9pt; color: #52606d; border-top: 1px solid #d9e2ec; padding-top: 3mm; }
+.toc { columns: 2; column-gap: 8mm; font-size: 9.8pt; margin: 0; padding-left: 6mm; }
+.toc li { break-inside: avoid; margin-bottom: 0.8mm; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="band">
+    <div class="kicker">OERP Careers &nbsp;|&nbsp; Installation guide</div>
+    <h1>Ollama Setup</h1>
+    <p class="sub">Ollama runs the free AI model behind the Job Description Assistant, on your own server. This guide shows how to install Ollama and the model, connect the app to it, keep it fast enough, run it on a separate server, fix problems, and remove it again.</p>
+  </div>
+
+  <figure class="strip">
+    <svg viewBox="0 0 800 92" role="img" aria-label="Job Opening, background worker, Ollama, model, draft">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#829ab1"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+        <rect x="0" y="16" width="136" height="58" rx="8" fill="#e8f0fc" stroke="#1d5fbf"/><text x="68" y="41" font-weight="700" fill="#102a43">1. Job Opening</text><text x="68" y="59" font-size="11" fill="#334e68">HR clicks Generate</text>
+        <line x1="136" y1="45" x2="164" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="166" y="16" width="136" height="58" rx="8" fill="#e8f0fc" stroke="#1d5fbf"/><text x="234" y="41" font-weight="700" fill="#102a43">2. Worker</text><text x="234" y="59" font-size="11" fill="#334e68">"long" queue</text>
+        <line x1="302" y1="45" x2="330" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="332" y="16" width="136" height="58" rx="8" fill="#fdf3e1" stroke="#975a16" stroke-dasharray="5 3"/><text x="400" y="41" font-weight="700" fill="#102a43">3. Ollama</text><text x="400" y="59" font-size="11" fill="#334e68">port 11434</text>
+        <line x1="468" y1="45" x2="496" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="498" y="16" width="136" height="58" rx="8" fill="#fdf3e1" stroke="#975a16" stroke-dasharray="5 3"/><text x="566" y="41" font-weight="700" fill="#102a43">4. Model</text><text x="566" y="59" font-size="11" fill="#334e68">qwen3:4b</text>
+        <line x1="634" y1="45" x2="662" y2="45" stroke="#829ab1" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="664" y="16" width="136" height="58" rx="8" fill="#e6f4f2" stroke="#0f766e"/><text x="732" y="41" font-weight="700" fill="#102a43">5. Draft</text><text x="732" y="59" font-size="11" fill="#334e68">HR checks, saves</text>
+      </g>
+    </svg>
+    <figcaption>The dashed boxes are what this guide installs. Everything stays on your own servers.</figcaption>
+  </figure>
+
+  <h3>Which parts should I read?</h3>
+  <table>
+    <tr><th style="width:34%">You are</th><th>Read</th></tr>
+    <tr><td>Administrator, new server</td><td>Chapter 1, then 3, 4 and 5 in order. Keep 8 at hand.</td></tr>
+    <tr><td>Developer on this PC (WSL)</td><td>Chapter 2 (what is already installed), then 5 and 6.</td></tr>
+    <tr><td>IT, AI on its own server</td><td>Chapter 7, after chapters 3 and 4 on that server.</td></tr>
+    <tr><td>Anyone with an error message</td><td>Chapter 8.</td></tr>
+  </table>
+
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li>What Ollama does here</li>
+    <li>What is installed on this machine</li>
+    <li>Before you start</li>
+    <li>Install Ollama and the model</li>
+    <li>Connect the app</li>
+    <li>Speed, memory and updates</li>
+    <li>Ollama on a separate server</li>
+    <li>Problems and fixes</li>
+    <li>Switch it off or remove it</li>
+  </ol>
+
+  <div class="callout ok"><span class="t">Measured on this PC, CPU only</span>
+  <p>On 23 December 2026, a draft for an "Instrument Technician" opening took 153 seconds, about 25 of them to load the model. The same prompt sent again took 92 seconds. The model used 3.2 GB of memory. The default time limit of 300 seconds covers both. Details in chapter 6.</p></div>
+
+  <div class="meta">Version 1.0, draft for review &nbsp;|&nbsp; 23 December 2026 &nbsp;|&nbsp; Applies to the oerp_careers app on Frappe, ERPNext and HRMS version 16, with Ollama 0.40.22 and the model qwen3:4b. Commands are for Ubuntu (22.04 here), on a server or in WSL.</div>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<section class="chapter">
+  <h2><span class="num">1</span>What Ollama does here</h2>
+  <p class="lead">Ollama is a free, open source program that runs AI models on your own machine and answers over a small web API on port 11434. The app sends it the job title and HR's points; Ollama returns a draft job description.</p>
+
+  <h3>Which features need it</h3>
+  <table>
+    <tr><th style="width:38%">Feature</th><th>Needs Ollama?</th></tr>
+    <tr><td>Job Description Assistant (button <span class="ui">Generate Job Details</span> on Job Opening)</td><td><b>Yes.</b> This is the only feature that uses it.</td></tr>
+    <tr><td>CV autofill and OCR of scanned CVs</td><td>No. Rules plus Tesseract OCR: no Ollama, no generative AI, nothing sent outside.</td></tr>
+    <tr><td>ATS score</td><td>No. Rule-based keyword matching.</td></tr>
+    <tr><td>Rest of the portal</td><td>No. Without Ollama everything else works; only the assistant cannot draft.</td></tr>
+  </table>
+
+  <h3>How the app talks to Ollama</h3>
+  <table>
+    <tr><th style="width:28%">When</th><th>What happens</th></tr>
+    <tr><td>Test Connection (settings button)</td><td>The web server asks <code>GET {url}/api/tags</code> (waits at most 10 seconds) and checks that the model is in the list. Only a System Manager or HR Manager can press it.</td></tr>
+    <tr><td>Generate Job Details</td><td>The request goes to a <b>background job</b> on the <code>long</code> queue, because a draft on a CPU takes longer than a web request may last. The job sends <code>POST {url}/api/chat</code> and waits up to the <span class="ui">Time Limit (Seconds)</span>. The job itself may run for that limit plus 60 seconds.</td></tr>
+    <tr><td>While HR waits</td><td>The form asks for the result every few seconds. A finished draft is kept for 1 hour, for the user who asked.</td></tr>
+    <tr><td>Limit</td><td>30 drafts per hour per network address.</td></tr>
+  </table>
+  <p>The chat request asks for one answer (no streaming), in a fixed JSON format, with the model's "thinking" switched off (<code>think: false</code>) and temperature 0.3. If the model refuses the <code>think</code> setting (a model without a thinking switch), the app sends the request once more without it.</p>
+
+  <div class="callout tip"><span class="t">Nothing leaves your servers</span>
+  <p>The URL in the settings is the only place the text goes. With the default <code>http://localhost:11434</code> it never leaves the machine the bench runs on.</p></div>
+</section>
+
+<!-- ============================== 2 ============================== -->
+<section class="chapter">
+  <h2><span class="num">2</span>What is installed on this machine</h2>
+  <p class="lead">The development PC already has everything. These values were read from the machine on 23 December 2026.</p>
+  <table>
+    <tr><th style="width:30%">Item</th><th>Value</th></tr>
+    <tr><td>System</td><td>Ubuntu 22.04.5 LTS in WSL2 (kernel 6.18.33.2-microsoft-standard-WSL2), with systemd on (<code>systemd=true</code> in <code>/etc/wsl.conf</code>)</td></tr>
+    <tr><td>Processor, memory</td><td>8 CPUs; 10.4 GB (9.7 GiB) memory for WSL (<code>memory=10GB</code>, <code>swap=8GB</code> in <span class="path">C:\Users\user\.wslconfig</span>); no NVIDIA graphics card (no <code>nvidia-smi</code>)</td></tr>
+    <tr><td>Ollama version</td><td>0.40.22</td></tr>
+    <tr><td>Program</td><td><code>/usr/local/bin/ollama</code>, libraries in <code>/usr/local/lib/ollama</code> (2.7 GB)</td></tr>
+    <tr><td>Service</td><td><code>ollama</code>, file <code>/etc/systemd/system/ollama.service</code>: enabled (starts with Ubuntu), active, <code>Restart=always</code>. It runs <code>ollama serve</code> as the system user <code>ollama</code>. No extra settings (no <code>ollama.service.d</code> folder).</td></tr>
+    <tr><td>Service user</td><td><code>ollama</code> (home <code>/usr/share/ollama</code>, no login shell, also in the groups <code>video</code> and <code>render</code>)</td></tr>
+    <tr><td>Models folder</td><td><code>/usr/share/ollama/.ollama/models</code> (Ollama's default on Linux; readable by the group <code>ollama</code>, which here includes the user who installed it; other users need sudo)</td></tr>
+    <tr><td>Listens on</td><td><code>127.0.0.1:11434</code> only: programs on this machine can reach it, the network cannot</td></tr>
+    <tr><td>Model</td><td><code>qwen3:4b</code>, ID <code>359d7dd4bcda</code>, 2.5 GB on disk, 4.0 billion parameters, Q4_K_M, Apache License</td></tr>
+    <tr><td>Settings on oilgas.com</td><td>Assistant enabled, URL <code>http://localhost:11434</code>, model <code>qwen3:4b</code>, time limit 300 seconds</td></tr>
+  </table>
+
+  <h3>Check it yourself</h3>
+  <pre>ollama -v
+systemctl status ollama
+curl http://localhost:11434/api/version
+ollama list
+ollama ps</pre>
+  <p><code>ollama ps</code> shows the model only while it is in memory (chapter 6).</p>
+</section>
+
+<!-- ============================== 3 ============================== -->
+<section class="chapter">
+  <h2><span class="num">3</span>Before you start</h2>
+  <p class="lead">Install on the machine where the AI will run. For most setups that is the same machine as the bench; chapter 7 covers a separate AI server.</p>
+  <table>
+    <tr><th style="width:26%">You need</th><th>Details</th></tr>
+    <tr><td>System</td><td>64-bit Linux. Ubuntu 22.04 is what was used here, on WSL2.</td></tr>
+    <tr><td>Memory</td><td>About 3.2 GB free for <code>qwen3:4b</code> while it drafts (measured), on top of what the bench uses.</td></tr>
+    <tr><td>Disk</td><td>About 5.2 GB: 2.7 GB for Ollama's own files plus 2.5 GB for the model (both measured here).</td></tr>
+    <tr><td>Graphics card</td><td>Not needed. Without one, a draft takes about 1.5 to 3 minutes here (chapter 6).</td></tr>
+    <tr><td>Internet</td><td>Only for the install and the model download.</td></tr>
+    <tr><td>Access</td><td>A user that can run <code>sudo</code>, and <code>curl</code> (on Ubuntu: <code>sudo apt install curl</code>).</td></tr>
+    <tr><td>Bench</td><td>A running background worker, or drafts never finish (chapter 5).</td></tr>
+  </table>
+
+  <h3>Only for WSL: two checks first</h3>
+  <ol class="steps">
+    <li>systemd must be on, so that Ollama starts by itself. Check:
+      <pre>cat /etc/wsl.conf</pre>
+      It must contain:
+      <pre>[boot]
+systemd=true</pre>
+      If not, add those lines (<code>sudo nano /etc/wsl.conf</code>), run <code>wsl --shutdown</code> in Windows PowerShell, and open Ubuntu again.</li>
+    <li>WSL must have enough memory. The limit is in <span class="path">C:\Users\&lt;you&gt;\.wslconfig</span> under <code>[wsl2]</code>, for example <code>memory=10GB</code>. Leave enough for Windows too. After a change, run <code>wsl --shutdown</code> and open Ubuntu again.</li>
+  </ol>
+</section>
+
+<!-- ============================== 4 ============================== -->
+<section class="chapter">
+  <h2><span class="num">4</span>Install Ollama and the model</h2>
+
+  <h3>Step 1. Install Ollama</h3>
+  <ol class="steps">
+    <li>Open a terminal on the machine (in WSL: the Ubuntu terminal).</li>
+    <li>Run Ollama's official installer (from docs.ollama.com/linux). It asks for the sudo password:
+      <pre>curl -fsSL https://ollama.com/install.sh | sh</pre></li>
+  </ol>
+  <p>On this machine the installer left the result listed in chapter 2: the program in <code>/usr/local/bin</code>, its libraries in <code>/usr/local/lib/ollama</code>, a system user <code>ollama</code>, and the service <code>ollama</code>, enabled and running.</p>
+
+  <div class="callout tip"><span class="t">Without the script</span>
+  <p>Ollama's Linux page also has a manual install: download and unpack into <code>/usr</code>, then create the user and the service file by hand. Use it only if your company does not allow piping a script into <code>sh</code>:</p>
+  <pre>curl -fsSL https://ollama.com/download/ollama-linux-amd64.tar.zst | sudo tar x -C /usr</pre>
+  <p>Then follow "Adding Ollama as a startup service" on docs.ollama.com/linux.</p></div>
+
+  <h3>Step 2. Check that it runs</h3>
+  <pre>ollama -v
+systemctl status ollama
+curl http://localhost:11434/api/version</pre>
+  <p>The last line answers with the version, here <code>{"version":"0.40.22"}</code>. If it does not:</p>
+  <pre>sudo systemctl start ollama
+journalctl -e -u ollama</pre>
+  <p>The second command shows Ollama's log, newest lines last.</p>
+
+  <h3>Step 3. Download the model</h3>
+  <ol class="steps">
+    <li>Download it once (2.5 GB):
+      <pre>ollama pull qwen3:4b</pre></li>
+    <li>Check that it is there:
+      <pre>ollama list</pre>
+      Expected line: <code>qwen3:4b    359d7dd4bcda    2.5 GB</code></li>
+  </ol>
+
+  <div class="callout warn"><span class="t">Do not test the model with an open chat question</span>
+  <p>A test request asking only "Say hello in three words." (through the API, thinking switched off) was still writing after almost 3 minutes and about 780 tokens on this PC, and was stopped. The app's own requests ask for a fixed format and finished in 92 to 153 seconds. Test with <span class="ui">Test Connection</span> and one real draft (chapter 5).</p></div>
+</section>
+
+<!-- ============================== 5 ============================== -->
+<section class="chapter">
+  <h2><span class="num">5</span>Connect the app</h2>
+
+  <h3>Settings</h3>
+  <ol class="steps">
+    <li>In the desk, open <span class="ui">Candidate Portal Settings</span> and scroll to the section <span class="ui">Job Description Assistant</span>.</li>
+    <li>Tick <span class="ui">Enable the Job Description Assistant</span> (off on a new site).</li>
+    <li>Fill in, or keep the defaults:
+      <table>
+        <tr><th style="width:36%">Field</th><th>Value</th></tr>
+        <tr><td><span class="ui">AI Server (Ollama) URL</span></td><td><code>http://localhost:11434</code> when Ollama runs on the bench machine. Must start with <code>http://</code> or <code>https://</code>.</td></tr>
+        <tr><td><span class="ui">AI Model</span></td><td><code>qwen3:4b</code>, exactly as <code>ollama list</code> shows it.</td></tr>
+        <tr><td><span class="ui">Time Limit (Seconds)</span></td><td><code>300</code>. Allowed: 30 to 1800.</td></tr>
+        <tr><td><span class="ui">About the Company (Top of Every Draft)</span></td><td>Optional. Copied word for word at the top of every draft; the AI does not write it.</td></tr>
+      </table></li>
+    <li>Click <span class="ui">Save</span>, then <span class="ui">Test Connection</span>.</li>
+    <li>Reload the browser page (F5) in any tab that already had a Job Opening open, so the button appears. The form asks whether the assistant is on only once per page load. No <code>bench clear-cache</code> is needed: on a live site it would also delete drafts that are still being made.</li>
+  </ol>
+
+  <table class="keep">
+    <tr><th style="width:30%">Test Connection says</th><th>Meaning and what to do</th></tr>
+    <tr><td>Connected (green)</td><td><i>The AI server answers and the model qwen3:4b is ready.</i> Go on to the worker check.</td></tr>
+    <tr><td>Connected (orange)</td><td><i>The AI server answers, but the model ... is not downloaded yet.</i> Run the <code>ollama pull</code> command it shows, on the AI server.</td></tr>
+    <tr><td>Not connected (red)</td><td><i>No answer from ... Is Ollama installed and running there?</i> Ollama is stopped or the URL is wrong. See chapter 4, step 2.</td></tr>
+    <tr><td><i>Save the settings first, then test.</i></td><td>You changed a field and did not save yet.</td></tr>
+  </table>
+
+  <h3>The background worker must run</h3>
+  <p>Test Connection does not check the worker. Without a worker on the <code>long</code> queue the draft never starts, and after a while HR sees <i>No answer in time. Check that the background workers and the AI server are running.</i></p>
+  <table>
+    <tr><th style="width:26%">Bench</th><th>Worker</th></tr>
+    <tr><td>Development (this PC)</td><td><code>bench start</code> starts it: the Procfile line <code>worker: bench worker</code> listens on all queues, <code>long</code> included. Keep that terminal running.</td></tr>
+    <tr><td>Production</td><td>Supervisor runs the long-queue worker (<code style="white-space: nowrap">bench worker --queue long</code>). Check with <code>sudo supervisorctl status</code>: a line containing <code>frappe-long-worker</code> must say RUNNING. <code>bench doctor</code> also lists the workers.</td></tr>
+  </table>
+
+  <h3>Final check: one real draft</h3>
+  <ol class="steps">
+    <li>Open a Job Opening (new or existing) as a user who can edit Job Openings.</li>
+    <li>Click <span class="ui">Generate Job Details</span>, enter a title and a few points, and start it.</li>
+    <li>Expect a draft in about 1.5 to 3 minutes on a CPU like this one. If it fails, the message tells you why (chapter 8).</li>
+  </ol>
+</section>
+
+<!-- ============================== 6 ============================== -->
+<section class="chapter">
+  <h2><span class="num">6</span>Speed, memory and updates</h2>
+
+  <h3>What was measured</h3>
+  <p>23 December 2026, this PC (8 CPUs, no graphics card). The app's own request code was called directly, twice, with the same prompt; the bench was not running at the time.</p>
+  <table>
+    <tr><th style="width:44%">Measure</th><th>Result</th></tr>
+    <tr><td>First draft (model loaded into memory first)</td><td>153 seconds, of which about 25 seconds to load the model</td></tr>
+    <tr><td>Same prompt again (model in memory, Ollama reused the prompt it had already read)</td><td>92 seconds</td></tr>
+    <tr><td>Model in memory (<code>ollama ps</code>)</td><td>3.2 GB, 100% CPU, context 4096</td></tr>
+    <tr><td>Memory in use in WSL</td><td>1.1 GB before, 4.4 GB after</td></tr>
+    <tr><td>Writing speed (Ollama's log)</td><td>About 3 tokens per second</td></tr>
+  </table>
+  <p>A new prompt with the model already in memory should take about 2 minutes (the first draft without the loading time); this was not measured separately. With the bench and a browser running as well, expect it to be somewhat slower. The default time limit of 300 seconds leaves about twice the slowest time measured.</p>
+
+  <h3>Keep the model in memory (optional)</h3>
+  <p>Ollama unloads a model after 5 minutes without use (its default), so the first draft after a pause also loads the model (about 25 seconds here). To keep it loaded longer, at the cost of holding 3.2 GB of memory:</p>
+  <ol class="steps">
+    <li><pre>sudo systemctl edit ollama.service</pre></li>
+    <li>Under <code>[Service]</code> add, for example 24 hours:
+      <pre>[Service]
+Environment="OLLAMA_KEEP_ALIVE=24h"</pre></li>
+    <li><pre>sudo systemctl daemon-reload
+sudo systemctl restart ollama</pre></li>
+  </ol>
+  <p>To free the memory now: <code>ollama stop qwen3:4b</code></p>
+
+  <h3>Other choices if it is too slow</h3>
+  <ul>
+    <li>Raise <span class="ui">Time Limit (Seconds)</span>, up to 1800.</li>
+    <li>Use a smaller model, for example <code>qwen3:1.7b</code>: <code>ollama pull qwen3:1.7b</code>, then put that name in <span class="ui">AI Model</span>. Faster and lighter, but weaker drafts. Not tested here.</li>
+    <li>Run Ollama on a server with a graphics card (chapter 7).</li>
+  </ul>
+
+  <h3>Update Ollama</h3>
+  <p>Ollama does not update itself on Linux. Run the installer again, then check the version and press Test Connection:</p>
+  <pre>curl -fsSL https://ollama.com/install.sh | sh
+ollama -v</pre>
+  <p>To install one exact version (Ollama's documented way), put it in front of <code>sh</code>, for example <code>| OLLAMA_VERSION=0.40.22 sh</code>.</p>
+
+  <h3>Move the models to another disk</h3>
+  <p>Set <code>OLLAMA_MODELS</code> the same way as the keep-alive above (<code>Environment="OLLAMA_MODELS=/data/ollama-models"</code>), and give the folder to the service user first: <code>sudo chown -R ollama:ollama /data/ollama-models</code>. Then restart and pull the model again.</p>
+</section>
+
+<!-- ============================== 7 ============================== -->
+<section class="chapter">
+  <h2><span class="num">7</span>Ollama on a separate server</h2>
+  <p class="lead">Use this for a server with a graphics card, or to keep the AI's memory use off the ERP server. Install as in chapters 3 and 4 on that server, then let it accept network connections.</p>
+  <ol class="steps">
+    <li>On the AI server:
+      <pre>sudo systemctl edit ollama.service</pre></li>
+    <li>Add:
+      <pre>[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"</pre></li>
+    <li>Apply:
+      <pre>sudo systemctl daemon-reload
+sudo systemctl restart ollama</pre></li>
+    <li>Allow only the ERP server to reach port 11434. Example with Ubuntu's firewall (ufw), not tested here. ufw is off by default, so an allow rule alone restricts nothing: switch it on, and allow SSH first so you do not lock yourself out:
+      <pre>sudo ufw allow OpenSSH
+sudo ufw allow from &lt;ERP server address&gt; to any port 11434 proto tcp
+sudo ufw default deny incoming
+sudo ufw enable
+sudo ufw status</pre>
+      On a server that offers other services, allow those ports too before <code>ufw enable</code>.</li>
+    <li>From the ERP server, check: <code>curl http://&lt;AI server address&gt;:11434/api/version</code></li>
+    <li>In <span class="ui">Candidate Portal Settings</span>, set <span class="ui">AI Server (Ollama) URL</span> to <code>http://&lt;AI server address&gt;:11434</code>, save, and press <span class="ui">Test Connection</span>.</li>
+  </ol>
+  <div class="callout warn"><span class="t">Never open port 11434 to the internet</span>
+  <p>Ollama asks for no password. Anyone who can reach the port can use the model and the server's power. Keep it on a private network, behind a firewall rule like step 4.</p></div>
+  <p class="small">By default Ollama listens on 127.0.0.1 port 11434 only (Ollama's FAQ, "How can I expose Ollama on my network?"). Steps 1 to 3 follow the FAQ section "Setting environment variables on Linux". Graphics card drivers are not covered here: see docs.ollama.com for GPU support.</p>
+</section>
+
+<!-- ============================== 8 ============================== -->
+<section class="chapter">
+  <h2><span class="num">8</span>Problems and fixes</h2>
+  <table>
+    <tr><th style="width:40%">You see</th><th>Why, and what to do</th></tr>
+    <tr><td><code>curl http://localhost:11434/api/version</code> gets no answer</td><td>Ollama is not running. <code>sudo systemctl start ollama</code>, then read <code>journalctl -e -u ollama</code>. In WSL, check that systemd is on (chapter 3).</td></tr>
+    <tr><td><i>The AI server URL must start with http:// or https://</i></td><td>Fix the URL in the settings.</td></tr>
+    <tr><td><i>Enter the AI model name, for example qwen3:4b</i></td><td>The model field is empty.</td></tr>
+    <tr><td><i>The time limit must be between 30 and 1800 seconds.</i></td><td>Enter a value in that range.</td></tr>
+    <tr><td><i>No answer from ... Is Ollama installed and running there?</i> (Test Connection)</td><td>Ollama is stopped, the URL is wrong, or a firewall blocks the port. Try the same URL with <code>curl</code> from the bench machine.</td></tr>
+    <tr><td><i>The AI server at ... is not reachable. Is Ollama installed and running there?</i></td><td>Same causes, seen while drafting.</td></tr>
+    <tr><td><i>The model ... is not on the AI server. Download it there once: ollama pull ...</i></td><td>Run that command on the AI server, or correct <span class="ui">AI Model</span> to a name from <code>ollama list</code>.</td></tr>
+    <tr><td><i>The AI model did not finish within ... seconds. Raise the time limit in Candidate Portal Settings.</i></td><td>Raise the time limit, keep the model in memory, use a smaller model, or move to a graphics card (chapter 6).</td></tr>
+    <tr><td><i>No answer in time. Check that the background workers and the AI server are running.</i></td><td>The background job never reported back: the worker is not running or the <code>long</code> queue is busy. See chapter 5, "The background worker must run".</td></tr>
+    <tr><td><i>The AI server answered with an error: ...</i></td><td>Ollama refused the request. After the colon is Ollama's own message, or only an HTTP status code; <code>journalctl -e -u ollama</code> shows more.</td></tr>
+    <tr><td><i>The draft was lost. Please try again.</i></td><td>The finished draft was no longer kept: it is kept for 1 hour, and <code>bench clear-cache</code> deletes it too. Generate again.</td></tr>
+    <tr><td><i>The AI model did not give a usable answer. Please try again.</i> or <i>The AI model gave an empty answer. Please try again.</i></td><td>Try again. If it happens often, try another model.</td></tr>
+    <tr><td><i>The draft could not be made. The error is in the Error Log.</i></td><td>Desk: <span class="ui">Error Log</span>, title "Careers: job description assistant failed".</td></tr>
+  </table>
+
+  <h3>Where to look</h3>
+  <ul>
+    <li>Ollama: <code>journalctl -e -u ollama</code>, and <code>ollama ps</code> for what is in memory</li>
+    <li>Bench: <code>~/oerp-v16-bench/logs/worker.log</code> and <code>worker.error.log</code></li>
+    <li>Desk: <span class="ui">Error Log</span></li>
+  </ul>
+</section>
+
+<!-- ============================== 9 ============================== -->
+<section class="chapter">
+  <h2><span class="num">9</span>Switch it off or remove it</h2>
+  <table>
+    <tr><th style="width:38%">To</th><th>Do</th></tr>
+    <tr><td>Hide the assistant for everyone</td><td><span class="ui">Candidate Portal Settings</span>: untick <span class="ui">Enable the Job Description Assistant</span>, save. Drafts already saved on Job Openings stay. Pages already open keep the button until reloaded; using it there shows <i>The Job Description Assistant is switched off in Candidate Portal Settings.</i></td></tr>
+    <tr><td>Stop Ollama now (frees the memory)</td><td><code>sudo systemctl stop ollama</code></td></tr>
+    <tr><td>Stop it starting by itself</td><td><code>sudo systemctl disable ollama</code></td></tr>
+    <tr><td>Delete the model (frees 2.5 GB)</td><td><code>ollama rm qwen3:4b</code></td></tr>
+  </table>
+
+  <h3>Remove Ollama completely</h3>
+  <p>Untick the setting first, so HR does not get errors from a missing AI server. Then run the steps from Ollama's Linux page. The paths below are the ones on this machine (chapter 2); check yours with <code>which ollama</code> first.</p>
+  <pre>sudo systemctl stop ollama
+sudo systemctl disable ollama
+sudo rm /etc/systemd/system/ollama.service
+sudo rm -r /usr/local/lib/ollama
+sudo rm /usr/local/bin/ollama
+sudo userdel ollama
+sudo groupdel ollama
+sudo rm -r /usr/share/ollama</pre>
+  <div class="callout warn"><span class="t">The last line deletes the downloaded models</span>
+  <p>A new install would have to download them again. If <code>groupdel</code> says the group does not exist, it was already removed with the user; go on.</p></div>
+</section>
+
+</body>
+</html>

@@ -23,6 +23,7 @@ import { logout, useApi } from '@/lib/api'
 import type { Dashboard } from '@/lib/types'
 import { formatDate, formatLongDate, formatTime } from '@/lib/format'
 import { Avatar, IconTile, Pill, StatusPill } from './ui'
+import PortalFooter from './PortalFooter'
 
 interface NavItem {
 	to: string
@@ -84,7 +85,7 @@ function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onClose?: (
 		<div className="flex h-full flex-col border-r border-line bg-white">
 			<div className="px-5 pt-6 pb-5">
 				<Link to="/" onClick={onNavigate} aria-label="Dashboard" className="block">
-					<img src={logoUrl()} alt="" className="h-9 w-auto max-w-full object-contain object-left" />
+					<img src={logoUrl()} alt="" className="portal-logo max-w-full object-left" />
 				</Link>
 				<div className="mt-3 flex items-center gap-2">
 					<div className="min-w-0 flex-1 leading-tight">
@@ -303,18 +304,18 @@ export default function Layout() {
 	}, [drawer])
 
 	return (
-		<div className="min-h-screen lg:pl-[264px]">
+		<div className="flex min-h-screen flex-col lg:pl-[264px]">
 			<aside className="fixed inset-y-0 left-0 hidden w-[264px] lg:block">
 				<Sidebar />
 			</aside>
 
 			<header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
-				<div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+				<div className="flex min-h-16 items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
 					<button className="btn btn-ghost -ml-2 h-9 w-9 p-0 lg:hidden" aria-label="Open menu" onClick={() => setDrawer(true)}>
 						<Menu className="h-5 w-5" />
 					</button>
 					<Link to="/" className="flex items-center gap-2 lg:hidden" aria-label="Home">
-						<img src={logoUrl()} alt="" className="h-7 w-auto max-w-[140px] object-contain" />
+						<img src={logoUrl()} alt="" className="portal-logo max-w-[45vw] sm:max-w-[240px]" />
 					</Link>
 					<SearchBox />
 					<div className="ml-auto flex items-center gap-1.5">
@@ -324,9 +325,10 @@ export default function Layout() {
 				</div>
 			</header>
 
-			<main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+			<main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
 				<Outlet />
 			</main>
+			<PortalFooter inner="max-w-[1280px] px-4 sm:px-6 lg:px-8" />
 
 			{drawer && (
 				<div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
@@ -346,11 +348,11 @@ export function PublicLayout() {
 	const next = encodeURIComponent(location.pathname + location.search)
 	useEffect(() => window.scrollTo({ top: 0 }), [location.pathname])
 	return (
-		<div className="min-h-screen">
+		<div className="flex min-h-screen flex-col">
 			<header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
-				<div className="mx-auto flex h-16 max-w-[1200px] items-center gap-4 px-4 sm:px-6">
+				<div className="mx-auto flex min-h-16 w-full max-w-[1200px] items-center gap-4 px-4 py-2 sm:px-6">
 					<Link to="/openings" className="flex items-center gap-3" aria-label="Job openings">
-						<img src={logoUrl()} alt="" className="h-8 w-auto max-w-[160px] object-contain" />
+						<img src={logoUrl()} alt="" className="portal-logo max-w-[40vw] sm:max-w-[320px]" />
 						<span className="hidden border-l border-line pl-3 text-sm font-semibold text-ink-2 sm:block">{boot.portal_title}</span>
 					</Link>
 					<nav className="ml-auto flex items-center gap-2">
@@ -368,12 +370,10 @@ export function PublicLayout() {
 					</nav>
 				</div>
 			</header>
-			<main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
+			<main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 sm:px-6">
 				<Outlet />
 			</main>
-			<footer className="border-t border-line py-6 text-center text-xs text-muted">
-				{boot.company_name} · {boot.portal_title}
-			</footer>
+			<PortalFooter />
 		</div>
 	)
 }

@@ -2,7 +2,9 @@
 
 /* Careers portal theme: light vendor-portal style. White sidebar with a
    light-blue active item, white cards with hairline borders, soft tinted
-   icon tiles and flat status pills, one blue primary. */
+   icon tiles and flat status pills, one blue primary.
+   The brand-* and link colours and --logo-h are replaced at load time by
+   Candidate Portal Settings (Portal Branding): see src/lib/brand.ts. */
 @theme {
 	--font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -10,6 +12,9 @@
 	--color-brand-dark: #1d4ed8;
 	--color-brand-soft: #eaf1ff;
 	--color-brand-line: #cfe0ff;
+	--color-brand-wash: #f2f6fe;
+	--color-brand-ring: #93c5fd;
+	--color-on-brand: #ffffff;
 	--color-link: #1d4ed8;
 	--color-cyan: #06b6d4;
 	--color-cyan-soft: #dff6fb;
@@ -51,7 +56,7 @@
 		text-decoration: none;
 	}
 	:focus-visible {
-		outline: 2px solid #93c5fd;
+		outline: 2px solid var(--color-brand-ring, #93c5fd);
 		outline-offset: 2px;
 	}
 }
@@ -70,6 +75,31 @@
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 	}
+	/* portal logo: height from the settings (--logo-h), width follows the logo */
+	.portal-logo {
+		height: var(--logo-h, 36px);
+		width: auto;
+		object-fit: contain;
+	}
+	@media (max-width: 639px) {
+		.portal-logo {
+			height: min(var(--logo-h, 36px), 40px);
+		}
+	}
+	/* banner photo with a dark shade so white text stays readable */
+	.portal-banner {
+		background-color: var(--color-ink);
+		background-position: center;
+		background-size: cover;
+		color: #fff;
+	}
+	.portal-banner::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(100deg, rgb(15 23 42 / 0.82) 0%, rgb(15 23 42 / 0.55) 55%, rgb(15 23 42 / 0.35) 100%);
+	}
+
 	.num {
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
@@ -145,7 +175,7 @@
 	.btn-primary {
 		background: var(--color-brand);
 		border: 1px solid var(--color-brand);
-		color: #fff;
+		color: var(--color-on-brand, #fff);
 	}
 	.btn-primary:hover:not(:disabled) {
 		background: var(--color-brand-dark);
@@ -189,8 +219,8 @@
 		color: #94a3b8;
 	}
 	.input:focus {
-		border-color: #93c5fd;
-		box-shadow: 0 0 0 3px rgb(37 99 235 / 0.12);
+		border-color: var(--color-brand-ring, #93c5fd);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 12%, transparent);
 		outline: 0;
 	}
 	.input:disabled {

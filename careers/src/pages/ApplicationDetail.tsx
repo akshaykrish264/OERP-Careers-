@@ -14,7 +14,7 @@ function Timeline({ steps }: { steps: TimelineStep[] }) {
 				const done = step.state === 'done'
 				const style =
 					step.state === 'done'
-						? 'border-brand bg-brand text-white'
+						? 'border-brand bg-brand text-on-brand'
 						: step.state === 'current'
 							? 'border-brand bg-white text-link ring-4 ring-brand-soft'
 							: step.state === 'failed'

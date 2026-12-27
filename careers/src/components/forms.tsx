@@ -55,7 +55,7 @@ export function Input({ spec, value, onChange, options, disabled }: { spec: Fiel
 	if (spec.type === 'check') {
 		return (
 			<label className="flex h-10 items-center gap-2.5 text-sm text-ink-2">
-				<input type="checkbox" className="h-4 w-4 accent-[#2563eb]" checked={!!value} onChange={(e) => onChange(e.target.checked ? 1 : 0)} disabled={disabled} />
+				<input type="checkbox" className="h-4 w-4 accent-brand" checked={!!value} onChange={(e) => onChange(e.target.checked ? 1 : 0)} disabled={disabled} />
 				{spec.placeholder || spec.label}
 			</label>
 		)

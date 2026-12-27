@@ -14,6 +14,20 @@ works in the desk as usual, with a few extra buttons.
 - **Portal** (`careers/`, React 19 + Vite + Tailwind 4, served from
   `www/careers.html`): dashboard, openings, apply, applications,
   interviews, feedback, offers, profile, account.
+- **Portal branding** (Candidate Portal Settings, sections Portal Branding
+  and Portal Footer; shows on the next page load, no build needed):
+  - Logo (default: the site theme's logo) and its height, 24 to 96 px
+    (default 36); on phones at most 40 px.
+  - Brand colour for buttons, links and highlights (default blue). Lighter
+    shades are derived from it; button text turns dark when the colour is
+    too light for white text, and links are darkened until readable.
+  - Banner image behind the public Job Openings heading and beside the
+    sign in / register forms, under a dark shade so the text stays white
+    and readable. Logo and banner must be public files.
+  - Footer on every page: text (`{year}` becomes the current year),
+    address, email, phone, website, privacy policy link, and LinkedIn,
+    Facebook, Instagram, X and YouTube links. Links must start with
+    http:// or https://; empty fields are hidden.
 - **Doctypes**: Candidate Profile (with skills, experience, education,
   onboarding documents), Candidate Portal Settings (single), Job Opening
   Skill, Candidate Onboarding Document.
@@ -26,9 +40,26 @@ works in the desk as usual, with a few extra buttons.
     response and reschedule request, shared feedback.
   - Job Offer: CTC, joining date, valid till, department, branch,
     employment type, candidate remarks, linked Employee.
-- **ATS score** (`ats.py`): rule-based keyword match of required skills,
-  years of experience and profile quality, 0 to 100. No AI and no data
-  leaves the server.
+- **ATS score** (`ats.py`): 0 to 100 against the job opening, from four
+  parts with weights in Candidate Portal Settings (default 45 / 30 / 10 / 15):
+  - Skills: the Required Skills (Must Have counts double) found in the CV
+    and profile; a skill rated Beginner counts 60%, Intermediate or not
+    rated 85%, Advanced, Expert or used in the work history in full.
+  - Experience: against the opening's minimum, or the lower end of its
+    Experience Level (Entry 0, Mid 2, Senior 5, Lead / Manager 8 years).
+    Total years count once, years in related jobs (title in the same field,
+    or the job names the opening's skills) twice. Lead / Manager openings
+    also look for a lead or manager title.
+  - Education: the lowest qualification the job description asks for and
+    its field ("B.E. / B.Tech in Chemical Engineering"); left out when the
+    description names none.
+  - CV and profile: the CV can be read and has contact details, dated work
+    history, education and skills; the profile has a summary and every job
+    described.
+  The breakdown on the Job Applicant also shows salary against the range,
+  location and notice period, which are not scored. No AI and no data
+  leaves the server. After changing the rules or the weights:
+  `bench --site <site> execute oerp_careers.ats.rescore_all`.
 - **Report**: Candidate Ranking.
 - **Notifications**: seven `Careers: ...` email notifications, created on
   install and migrate. Candidate emails go only to applicants who applied
@@ -191,6 +222,18 @@ bench --site <site> execute oerp_careers.sample_data.remove
 Sample candidates have no password. Set one with
 `bench --site <site> set-password <email>` to sign in as them. Remove the
 sample data before going live.
+
+ATS test set (`ats_samples.py`, after the sample data): nine more fictional
+candidates, from a strong match to an unrelated field, apply to Senior
+Process Engineer, HSE Officer and Instrumentation Technician. `report`
+scores them again, prints each breakdown and checks the expected order.
+Their CVs are also in `docs/sample-cvs/`, to upload by hand on the portal.
+
+```bash
+bench --site <site> execute oerp_careers.ats_samples.create
+bench --site <site> execute oerp_careers.ats_samples.report
+bench --site <site> execute oerp_careers.ats_samples.remove
+```
 
 ### User manual
 

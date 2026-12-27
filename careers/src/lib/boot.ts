@@ -1,6 +1,17 @@
 // Boot data rendered into index.html by oerp_careers/www/careers.py
 // (oerp_careers.api.session_payload).
 
+/** Portal footer (Candidate Portal Settings, Portal Footer); empty parts are null. */
+export interface Footer {
+	text?: string | null
+	address?: string | null
+	email?: string | null
+	phone?: string | null
+	website?: string | null
+	privacy_url?: string | null
+	social?: { label: string; url: string }[]
+}
+
 export interface Boot {
 	user: string
 	full_name?: string | null
@@ -27,6 +38,13 @@ export interface Boot {
 	number_format: string
 	now: string
 	logo?: string | null
+	/** logo height in px on wide screens (Candidate Portal Settings, Portal Branding) */
+	logo_height?: number
+	/** hex colour for buttons, links and highlights; empty keeps the built-in blue */
+	brand_color?: string | null
+	/** photo behind the public openings heading and the sign in / register panel */
+	banner_image?: string | null
+	footer?: Footer
 	favicon?: string | null
 	app_title?: string
 	csrf_token?: string

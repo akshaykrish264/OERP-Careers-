@@ -174,7 +174,7 @@ export function PageSkeleton() {
 
 export function Avatar({ name, src, size = 'h-9 w-9 text-xs' }: { name?: string | null; src?: string | null; size?: string }) {
 	return (
-		<span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand font-bold text-white ${size}`}>
+		<span className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand font-bold text-on-brand ${size}`}>
 			{src ? <img src={src} alt="" className="h-full w-full object-cover" /> : initials(name)}
 		</span>
 	)
@@ -262,14 +262,14 @@ export function RingMeter({ value, size = 132 }: { value: number; size?: number 
 	return (
 		<div className="relative inline-flex" style={{ width: size, height: size }} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v} aria-label="Profile completion">
 			<svg width={size} height={size} className="-rotate-90">
-				<circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} stroke="#eaf1ff" />
+				<circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-brand-soft" />
 				<circle
 					cx={size / 2}
 					cy={size / 2}
 					r={r}
 					fill="none"
 					strokeWidth={stroke}
-					stroke="#2563eb"
+					className="stroke-brand"
 					strokeLinecap="round"
 					strokeDasharray={c}
 					strokeDashoffset={c * (1 - v / 100)}

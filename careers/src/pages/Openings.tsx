@@ -50,13 +50,23 @@ export default function Openings() {
 	return (
 		<>
 			{guest ? (
-				<div className="mb-7 overflow-hidden rounded-[14px] border border-brand-line bg-gradient-to-r from-[#eaf1ff] to-white px-6 py-9 sm:px-10">
-					<p className="eyebrow !text-link">{boot.company_name}</p>
-					<h1 className="mt-2 text-[30px] leading-tight font-bold tracking-[-0.02em] text-ink">{boot.tagline || 'Find your next role with us'}</h1>
-					<p className="mt-2 max-w-xl text-[15px] text-muted">
-						{data ? `${data.total} open position${data.total === 1 ? '' : 's'}. ` : ''}Create a free profile once and apply to any job in a few clicks.
-					</p>
-				</div>
+				boot.banner_image ? (
+					<div className="portal-banner relative mb-7 overflow-hidden rounded-[14px] px-6 py-12 sm:px-10 sm:py-16" style={{ backgroundImage: `url(${JSON.stringify(boot.banner_image)})` }}>
+						<p className="eyebrow relative !text-white/80">{boot.company_name}</p>
+						<h1 className="relative mt-2 max-w-2xl text-[30px] leading-tight font-bold tracking-[-0.02em] text-white sm:text-[34px]">{boot.tagline || 'Find your next role with us'}</h1>
+						<p className="relative mt-2 max-w-xl text-[15px] text-white/85">
+							{data ? `${data.total} open position${data.total === 1 ? '' : 's'}. ` : ''}Create a free profile once and apply to any job in a few clicks.
+						</p>
+					</div>
+				) : (
+					<div className="mb-7 overflow-hidden rounded-[14px] border border-brand-line bg-gradient-to-r from-brand-soft to-white px-6 py-9 sm:px-10">
+						<p className="eyebrow !text-link">{boot.company_name}</p>
+						<h1 className="mt-2 text-[30px] leading-tight font-bold tracking-[-0.02em] text-ink">{boot.tagline || 'Find your next role with us'}</h1>
+						<p className="mt-2 max-w-xl text-[15px] text-muted">
+							{data ? `${data.total} open position${data.total === 1 ? '' : 's'}. ` : ''}Create a free profile once and apply to any job in a few clicks.
+						</p>
+					</div>
+				)
 			) : (
 				<PageHeader title="Job openings" subtitle={data ? `${data.total} open position${data.total === 1 ? '' : 's'}. Match shows how many of a job's required skills your profile and CV cover.` : undefined} />
 			)}

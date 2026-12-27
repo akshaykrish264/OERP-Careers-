@@ -110,7 +110,7 @@ export default function Apply() {
 								/>
 							</Field>
 							<label className="flex items-start gap-2.5 text-[13.5px] text-ink-2">
-								<input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#2563eb]" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
+								<input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
 								<span>I confirm that the details in my profile and CV are true and complete.</span>
 							</label>
 							<div className="flex flex-wrap gap-2">
